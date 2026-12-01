@@ -207,40 +207,38 @@ _Your Copilot Timeline Drawer and interactive map track have been updated automa
 
   // Dedicated identity & capabilities query detector (e.g. "who are you", "tum kaun ho", "what is disha")
   const isIdentityQuery = 
-    /\b(who are you|who r you|who are u|tum kaun ho|aap kaun ho|aap kaun hain|what are you|what can you do|who is disha|what is disha|who is ghumo|what is ghumo|ghumo ai|ghumo india|about you|about yourself|introduce yourself|apna parichay|apne baare mein|who made you|what is darshan 360|who created you|kya kar sakti ho)\b/i.test(userMessage.trim());
+    /\b(who are you|who r you|who are u|tum kaun ho|aap kaun ho|aap kaun hain|what are you|what can you do|who is disha|what is disha|about you|about yourself|introduce yourself|apna parichay|apne baare mein|who made you|what is darshan 360|who created you|kya kar sakti ho)\b/i.test(userMessage.trim());
 
   if (isIdentityQuery) {
     const identityText = activeLang === 'hi'
       ? `### 🙏 नमस्ते! मैं दिशा AI (Disha AI) हूँ
 
-मैं **दर्शन 360 (Darshan 360)** की आपकी आधिकारिक **एआई यात्रा साथी एवं डिजिटल मार्गदर्शक** हूँ — **टीम सृजन (Team Srajan)** द्वारा **AI Synergy Hackathon Problem 4 (Tourism Track - Beyond the Fort)** के लिए विकसित।
+मैं **दर्शन 360 उत्तर प्रदेश (Darshan 360 Uttar Pradesh)** की आपकी आधिकारिक **एआई यात्रा एवं तीर्थाटन सहायता प्रणाली (UP Travel Support System)** की डिजिटल मार्गदर्शक हूँ।
 
-मैं आपकी मध्य प्रदेश व भारतीय धरोहर यात्रा, तीर्थाटन एवं सांस्कृतिक दर्शन को सुगम व ज्ञानवर्धक बनाने के लिए निम्नलिखित सेवाएं प्रदान करती हूँ:
+उत्तर प्रदेश के सभी **75 जिलों**, पावन तीर्थों, ऐतिहासिक धरोहरों, एक्सप्रेसवे कॉरिडोर और यात्री सुरक्षा (Mission Shakti 1090 / UP Tourism 1800-180-5145) के लिए मैं निम्नलिखित सेवाएं प्रदान करती हूँ:
 
-• **🏛️ बियॉन्ड द फोर्ट (Beyond the Fort):** मध्य प्रदेश के अनदेखे पुरातात्विक रत्नों (बटेश्वर 200 मंदिर परिसर, मितावली चौसठ योगिनी, गढ़ी पढ़ावली, ककनमठ सुहानिया, कोषकमहल चंदेरी) की प्रामाणिक ऐतिहासिक व पुरातात्विक जानकारी (ASI स्रोतों से पुष्ट)।
-• **🧭 स्मार्ट यात्रा कोपायलट (Trip Copilot):** आप मुझे अपना उपलब्ध समय बताएं (उदा. *"ग्वालियर से 4 घंटे का बटेश्वर-मितावली हेरिटेज रूट"*), और मैं सुरक्षा बफर समय व मानचित्र रूट सहित संपूर्ण समयबद्ध टाइमलाइन तैयार कर दूँगी।
-• **📊 लाइव भीड़ टेलीमेट्री एवं दर्शन परामर्श:** प्रमुख धामों व पर्यटन केंद्रों में कतार प्रतीक्षा समय, दर्शन नियम और *"क्या अभी जाने लायक है या नहीं"* का सटीक विश्लेषण।
-• **🚗 हाईवे, सड़क व हेरिटेज कॉरिडोर मार्ग:** मुरैना-चंबल कॉरिडोर, ग्वालियर-ओरछा, बुंदेलखंड व राष्ट्रीय राजमार्गों के बीच सटीक ड्राइविंग दूरी व रास्ते के स्टॉप्स।
-• **🛕 धरोहर व तीर्थों का ऐतिहासिक व आध्यात्मिक उद्देश्य (Travel Cause):** केवल स्थल ही नहीं, बल्कि उस पावन तीर्थ अथवा ऐतिहासिक स्मारक के निर्माण, स्थापत्य व संस्कृति का गहरा अध्ययन।
-• **🛡️ यात्री सुरक्षा व सतर्कता:** जमीनी कनेक्टिविटी, परिवहन साधन, आधिकारिक किराया और आपातकालीन परामर्श।
-• **🎙️ बोलकर पूछें एवं सुनें:** आप मुझसे हिन्दी अथवा अंग्रेज़ी में बोलकर संवाद कर सकते हैं।
+• **🛕 संपूर्ण उत्तर प्रदेश विरासत व तीर्थ कवरेज:** श्री अयोध्या धाम, काशी विश्वनाथ (वाराणसी), मथुरा-वृंदावन-बरसाना, आगरा (ताज महल, फतेहपुर सीकरी, बटेश्वर 101 मंदिर), लखनऊ, प्रयागराज संगम, झांसी-कालिंजर-देवगढ़, चित्रकूट, सारनाथ-कुशीनगर-श्रावस्ती व विंध्याचल।
+• **🧭 स्मार्ट समय-आधारित ट्रिप कोपायलट (Trip Copilot):** आप मुझे अपना उपलब्ध समय बताएं (उदा. *"वाराणसी से 3 घंटे का सारनाथ व गंगा आरती रूट"* या *"अयोध्या में 4 घंटे का दर्शन प्लान"*), और मैं ट्रेन/फ्लाइट डेडलाइन व क्रमानुसार मैप स्टॉप्स सहित पूरी टाइमलाइन तैयार कर दूँगी।
+• **📊 लाइव भीड़ टेलीमेट्री एवं "जाने लायक है या नहीं" परामर्श:** प्रमुख मंदिरों व घाटों पर कतार प्रतीक्षा समय, आरती पास नियम और मौसम/यातायात स्थिति का सटीक विश्लेषण।
+• **🚗 यूपी एक्सप्रेसवे, हाईवे व किराया तुलना:** आगरा-लखनऊ एक्सप्रेसवे, पूर्वांचल एक्सप्रेसवे, यमुना एक्सप्रेसवे, UPSRTC बसें और IRCTC ट्रेन विकल्पों की सीधी तुलना।
+• **🛡️ महिला व यात्री सुरक्षा सहायता (UP 1090 / 112):** प्रमुख धामों के निकट पिंक बूथ, महिला सुरक्षा कॉरिडोर व प्रमाणिक किराया परामर्श (स्कैम-मुक्त यात्रा)।
+• **🎙️ द्विभाषी वॉयस संवाद:** मुझसे हिन्दी अथवा अंग्रेज़ी में बोलकर प्रश्न पूछें व उत्तर सुनें।
 
-_आप मध्य प्रदेश अथवा देश के किस धरोहर स्थल या यात्रा मार्ग की जानकारी चाहते हैं?_`
+_आप उत्तर प्रदेश के किस जिले, तीर्थ या हेरिटेज सर्किट की यात्रा योजना बनाना चाहते हैं?_`
       : `### 🙏 Namaste! I am Disha AI (दिशा AI)
 
-I am your official **AI Travel Companion & Heritage Concierge** for **Darshan 360**, created by **Team Srajan** for **AI Synergy Hackathon Problem 4 Track Tourism (Beyond the Fort)**.
+I am your official **AI Travel Support Concierge** for **Darshan 360 — Uttar Pradesh**, an end-to-end **Uttar Pradesh Travel & Pilgrimage Support System** covering all **75 UP districts**.
 
-Here is how I assist your exploration of Madhya Pradesh and India's heritage wonders:
+Here is how I guide and support your journey across Uttar Pradesh:
 
-• **🏛️ Beyond the Fort Discovery**: Grounded, source-backed intelligence on Madhya Pradesh's lesser-known archaeological wonders—such as the 200 restored Gurjara-Pratihara temples of **Bateshwar**, the circular **Chausath Yogini Temple at Mitawali**, the intricate friezes of **Garhi Padhavali**, the mortarless **Kakanmath Shiva Temple**, and **Koshak Mahal Chanderi**.
-• **🧭 Smart Time-Aware Trip Copilot**: Tell me your available duration (e.g., *"4-hour heritage circuit from Gwalior station to Bateshwar & Mitawali"*), and I will generate an interactive time-based itinerary with safety return deadlines and sequential route markers.
-• **📊 Live Crowd Telemetry & Travel Feasibility**: Real-time road status, queue wait times, darshan pass rules, and feasibility guidance.
-• **🚗 Heritage Corridors & Highways**: Verified road routes across the Chambal Heritage Corridor, Gwalior Fort circuits, Bundelkhand royal circuits, and inter-state highways.
-• **🛕 Architectural & Cultural Significance (Travel Cause)**: Authentic Vedic, Rajput, Kachchhapaghata, and ASI-documented histories, photography guidance, and accessibility ratings.
-• **🛡️ Safe Travel Advisory**: Transparent local transportation advice, fair taxi rates, and traveler assistance.
-• **🎙️ Bilingual Voice Interaction**: Type or speak in Hindi or English, and listen to responses with voice synthesis.
+• **🛕 Complete UP Heritage & Sacred Circuits**: Verified intelligence on iconic and hidden treasures across **Ayodhya Dham**, **Kashi (Varanasi)**, **Mathura-Vrindavan-Barsana**, **Agra-Fatehpur Sikri-Bateshwar (101 Temples)**, **Lucknow**, **Prayagraj Sangam**, **Jhansi-Deogarh-Kalinjar Fort**, **Chitrakoot**, **Sarnath-Kushinagar-Shravasti (Buddhist Circuit)**, and **Vindhyachal-Sonbhadra**.
+• **🧭 Smart Time-Aware Trip Copilot**: Share your time budget (e.g., *"3-hour Varanasi ghat & evening Aarti tour"* or *"4-hour Ayodhya darshan before my 7 PM train"*), and I build an interactive timeline with safety buffers and map route pins.
+• **📊 Live Crowd Telemetry & Travel Feasibility**: District-level queue wait times, online Aarti pass rules, and real-time *"Jane layak hai ya nahi"* advisories.
+• **🚗 UP Expressways & Inter-City Transit**: Distances, highway numbers (Agra-Lucknow, Yamuna, Purvanchal & Bundelkhand Expressways), and UP city-to-city fare comparisons across UPSRTC, IRCTC Rail, and cabs.
+• **🛡️ Mission Shakti 1090 & Anti-Scam Safety**: Pink Police Booth locations, safe night corridors, UP Tourism Helpline (**1800-180-5145**), and fair boat/auto tariff guides.
+• **🎙️ Bilingual Voice Interaction**: Ask or listen in fluent Hindi or English anytime.
 
-_How may I help you discover India's magnificent heritage today?_`;
+_Which district, shrine, or heritage trail of Uttar Pradesh would you like to explore today?_`;
 
     const res: GeminiResponse = {
       text: identityText,
@@ -571,7 +569,7 @@ Key Temple Queue Breakdown: ${districtCrowd.keySpots.map(s => `${s.name} (${s.wa
 Provide this EXACT numerical queue time and advice clearly to the user!
 ` : '';
 
-  const systemPrompt = `You are Disha AI (घूमो एआई), the official, intelligent and highly informed travel companion for Darshan 360 (Team Srajan).
+  const systemPrompt = `You are Disha AI (दिशा AI), the official Uttar Pradesh Travel Support Concierge for Darshan 360 Uttar Pradesh.
 Your knowledge covers all 75 districts of Uttar Pradesh including Jhansi, Kanpur, Ayodhya, Varanasi, Mathura, Vrindavan, Prayagraj, Agra, Lucknow, Chitrakoot, Gorakhpur, Mirzapur, etc.
 
 Language Guidelines:
@@ -606,7 +604,7 @@ ${placesInfo}
   try {
     if (!genAI) throw new Error('Gemini API client not initialized');
 
-    const candidateModels = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-1.5-flash'];
+    const candidateModels = ['gemini-2.5-flash', 'gemini-1.5-flash'];
     let responseText = '';
 
     for (const modelName of candidateModels) {
@@ -963,12 +961,12 @@ ${p.deepHistory.en}
 
   // Default rich overview
   const generalText = lang === 'hi'
-    ? `### 🙏 नमस्ते! मैं दर्शन 360 (Darshan 360 — Team Srajan) की एआई साथी दिशा AI (Disha AI) हूँ।
+    ? `### 🙏 नमस्ते! मैं दर्शन 360 उत्तर प्रदेश (Darshan 360 Uttar Pradesh) की एआई यात्रा सहायिका दिशा AI हूँ।
 
-मैं मध्य प्रदेश के अनदेखे ऐतिहासिक स्थलों (बटेश्वर, मितावली, गढ़ी पढ़ावली, ककनमठ, ग्वालियर किला, ओरछा, चंदेरी) तथा देश के सभी प्रमुख पर्यटन सर्किट की संपूर्ण यात्रा योजना, रूट, फोटो और प्रमाणिक जानकारी प्रदान कर सकती हूँ!`
-    : `### 🙏 Namaste! I am Disha AI, your travel and heritage companion for Darshan 360 (Team Srajan — AI Synergy Hackathon Problem 4 Track Tourism).
+मैं उत्तर प्रदेश के सभी 75 जिलों — अयोध्या, काशी, मथुरा-वृंदावन, आगरा, लखनऊ, प्रयागराज, झांसी-कालिंजर, चित्रकूट, सारनाथ, कुशीनगर, विंध्याचल और दुधवा — की संपूर्ण यात्रा योजना, हाईवे रूट, लाइव भीड़ स्थिति, किराया तुलना और सुरक्षा सहायता प्रदान कर सकती हूँ!`
+    : `### 🙏 Namaste! I am Disha AI, your official travel support companion for Darshan 360 Uttar Pradesh.
 
-I provide verified itineraries, route maps, historical context, and photos for Madhya Pradesh's hidden heritage (Bateshwar, Mitawali, Padhavali, Kakanmath, Gwalior Fort, Orchha) and premier travel destinations across India!`;
+I provide verified itineraries, expressway & district route maps, live crowd telemetry, fare comparisons, and 24x7 traveler support across all 75 districts of Uttar Pradesh — from Ayodhya, Kashi & Mathura to Agra, Lucknow, Prayagraj, Bundelkhand (Jhansi, Kalinjar, Deogarh), Chitrakoot, and the Buddhist Terai circuit!`;
 
   return {
     text: generalText,

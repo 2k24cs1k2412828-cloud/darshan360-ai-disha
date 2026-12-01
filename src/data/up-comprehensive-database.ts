@@ -50,10 +50,12 @@ export const UP_CITY_COORDINATES: Record<string, { name: string; hindi: string; 
   mainpuri: { name: 'Mainpuri', hindi: 'मैनपुरी', coords: [27.2300, 79.0300] },
   muzaffarnagar: { name: 'Muzaffarnagar', hindi: 'मुज़फ़्फ़रनगर', coords: [29.4727, 77.7085] },
   bithoor: { name: 'Bithoor', hindi: 'बिठूर', coords: [26.6133, 80.2743] },
-  morena: { name: 'Morena (MP)', hindi: 'मुरैना (मध्य प्रदेश)', coords: [26.4948, 77.9944] },
-  gwalior: { name: 'Gwalior (MP)', hindi: 'ग्वालियर (मध्य प्रदेश)', coords: [26.2183, 78.1828] },
-  orchha: { name: 'Orchha (MP)', hindi: 'ओरछा (मध्य प्रदेश)', coords: [25.3508, 78.6436] },
-  chanderi: { name: 'Chanderi (MP)', hindi: 'चंदेरी (मध्य प्रदेश)', coords: [24.7170, 78.1180] }
+  rampur: { name: 'Rampur', hindi: 'रामपुर', coords: [28.7983, 79.0220] },
+  balrampur: { name: 'Balrampur', hindi: 'बलरामपुर', coords: [27.4310, 82.1811] },
+  lalitpur: { name: 'Lalitpur', hindi: 'ललितपुर', coords: [24.6912, 78.4138] },
+  etawah: { name: 'Etawah', hindi: 'इटावा', coords: [26.7855, 79.0217] },
+  bhadohi: { name: 'Bhadohi', hindi: 'भदोही', coords: [25.3944, 82.5707] },
+  siddharthnagar: { name: 'Siddharthnagar', hindi: 'सिद्धार्थनगर', coords: [27.2720, 83.0950] }
 };
 
 // Common landmarks registry for direct destination routing
@@ -73,13 +75,17 @@ export const UP_LANDMARK_COORDINATES: Record<string, { name: string; hindi: stri
   'vindhyavasini': { name: 'Maa Vindhyavasini Mandir', hindi: 'माँ विंध्यवासिनी मंदिर', coords: [25.1610, 82.5030], city: 'Mirzapur' },
   'chunar fort': { name: 'Chunar Fort', hindi: 'चुनार का किला', coords: [25.1270, 82.8830], city: 'Mirzapur' },
   'jhansi fort': { name: 'Jhansi Fort', hindi: 'झांसी का किला', coords: [25.4578, 78.5775], city: 'Jhansi' },
-  'bateshwar': { name: 'Bateshwar Temples (200 Temples)', hindi: 'बटेश्वर मंदिर समूह', coords: [26.4258, 78.2045], city: 'Morena' },
-  'mitawali': { name: 'Chausath Yogini Temple', hindi: 'चौसठ योगिनी मंदिर (मितावली)', coords: [26.4428, 78.2573], city: 'Morena' },
-  'padhavali': { name: 'Garhi Padhavali', hindi: 'गढ़ी पढ़ावली', coords: [26.4319, 78.2255], city: 'Morena' },
-  'kakanmath': { name: 'Kakanmath Shiva Temple', hindi: 'ककनमठ शिव मंदिर', coords: [26.5411, 78.2427], city: 'Morena' },
-  'gwalior fort': { name: 'Gwalior Fort', hindi: 'ग्वालियर किला', coords: [26.2295, 78.1691], city: 'Gwalior' },
-  'orchha': { name: 'Orchha Palace & Chaturbhuj', hindi: 'ओरछा राजमहल', coords: [25.3508, 78.6436], city: 'Orchha' },
-  'koshak mahal': { name: 'Koshak Mahal', hindi: 'कोषक महल', coords: [24.7170, 78.1180], city: 'Chanderi' }
+  'bateshwar': { name: 'Bateshwar Yamuna Ghat (101 Temples)', hindi: 'बटेश्वर यमुना घाट मंदिर (आगरा)', coords: [26.9363, 78.5367], city: 'Agra' },
+  'fatehpur sikri': { name: 'Fatehpur Sikri (Buland Darwaza)', hindi: 'फतेहपुर सीकरी', coords: [27.0945, 77.6679], city: 'Agra' },
+  'naimisharanya': { name: 'Naimisharanya Chakra Teerth', hindi: 'नैमिषारण्य चक्र तीर्थ', coords: [27.3490, 80.4830], city: 'Sitapur' },
+  'kalinjar fort': { name: 'Kalinjar Fort & Neelkanth Temple', hindi: 'कालिंजर दुर्ग (बांदा)', coords: [24.9960, 80.4780], city: 'Banda' },
+  'devgarh': { name: 'Deogarh Dashavatara Temple', hindi: 'देवगढ़ दशावतार मंदिर', coords: [24.5250, 78.2340], city: 'Lalitpur' },
+  'itimad-ud-daulah': { name: 'Itimad-ud-Daulah (Baby Taj)', hindi: 'एतमाद-उद-दौला (बेबी ताज)', coords: [27.1929, 78.0310], city: 'Agra' },
+  'chota imambara': { name: 'Chota Imambara Lucknow', hindi: 'छोटा इमामबाड़ा लखनऊ', coords: [26.8742, 80.9044], city: 'Lucknow' },
+  'atala masjid': { name: 'Atala Masjid & Shahi Bridge', hindi: 'अटाला मस्जिद एवं शाही पुल (जौनपुर)', coords: [25.7525, 82.6876], city: 'Jaunpur' },
+  'raza library': { name: 'Rampur Raza Library', hindi: 'रामपुर रज़ा लाइब्रेरी', coords: [28.8027, 79.0268], city: 'Rampur' },
+  'anand bhawan': { name: 'Anand Bhawan Museum', hindi: 'आनंद भवन संग्रहालय', coords: [25.4628, 81.8601], city: 'Prayagraj' },
+  'devipatan': { name: 'Maa Pateshwari Devi Patan Shaktipeeth', hindi: 'माँ पाटेश्वरी देवीपाटन शक्तिपीठ', coords: [27.5471, 82.4235], city: 'Balrampur' }
 };
 
 // Procedural high-density UP places data generator
@@ -1163,6 +1169,213 @@ function buildComprehensiveUPPlaces(): UPPlace[] {
     8,
     'https://images.unsplash.com/photo-1571536802807-30451e3955d8?w=800',
     ['ramnagar fort', 'varanasi', 'kashi naresh', 'heritage', 'museum', 'रामनगर किला']
+  );
+
+  add(
+    'itimad_ud_daulah_agra',
+    'Itimad-ud-Daulah (Baby Taj)',
+    'एतमाद-उद-दौला मक़बरा (बेबी ताज)',
+    'Agra',
+    'आगरा',
+    'monument',
+    'Mughal Pietra Dura Marble Jewel Box',
+    'संगमरमरी पच्चीकारी की अद्वितीय धरोहर',
+    27.1929, 78.0310,
+    'Regarded as the architectural draft of the Taj Mahal, this Yamuna-bank white marble mausoleum built by Nur Jahan showcases India\'s earliest monumental pietra dura gemstone inlay work.',
+    'ताज महल की पूर्ववर्ती प्रेरणा माना जाने वाला संगमरमरी मक़बरा, जिसे नूरजहाँ ने यमुना तट पर बनवाया; यहाँ भारत की सर्वोत्तम पितृ-दुरा (पच्चीकारी) कला दिखाई देती है।',
+    'Marveling at delicate Persian cypress tree inlays, geometric marble jali screens, and serene Yamuna riverside lawns far quieter than the Taj crowd.',
+    'ईरानी सरो के वृक्षों की रंगीन पत्थर पच्चीकारी, नाजुक संगमरमरी जालियां और शांत यमुना उद्यान।',
+    'Commissioned between 1622 and 1628 CE by Empress Nur Jahan for her father Mirza Ghiyas Beg, marking the transition from red sandstone to pure white marble architecture.',
+    '1622-1628 ई. में नूरजहाँ द्वारा निर्मित, जिसने मुगल वास्तुकला को लाल बलुआ पत्थर से श्वेत संगमरमर की ओर मोड़ा।',
+    '6:00 AM - 6:00 PM', 'प्रातः 6:00 से सायं 6:00 बजे',
+    '₹30 Indians, ₹310 Foreigners (ASI ticket)', '₹30 भारतीय, ₹310 विदेशी',
+    8,
+    'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800',
+    ['agra', 'baby taj', 'itimad-ud-daulah', 'mughal', 'pietra dura', 'yamuna', 'heritage', 'बेबी ताज']
+  );
+
+  add(
+    'mehtab_bagh_agra',
+    'Mehtab Bagh (Moonlight Garden)',
+    'मेहताब बाग़ (चाँदनी उद्यान)',
+    'Agra',
+    'आगरा',
+    'nature',
+    'Yamuna Riverfront Mughal Garden',
+    'ताज के सम्मुख मुगल चारबाग़ उद्यान',
+    27.1800, 78.0422,
+    'A lush four-part Charbagh garden aligned directly across the Yamuna River from the Taj Mahal, originally designed by Emperor Babur and later Shah Jahan as the ultimate moonlit viewing gallery.',
+    'ताज महल के ठीक सामने यमुना के उत्तरी तट पर स्थित ऐतिहासिक चारबाग़ उद्यान, जहाँ से ताज का सूर्यास्त और पूर्णिमा दृश्य सबसे अनुपम दिखता है।',
+    'Capturing unobstructed golden-hour reflections and unobstructed sunset views of the Taj Mahal across the Yamuna without crowds.',
+    'भीड़ से दूर यमुना पार ताज महल के स्वर्णिम सूर्यास्त और जल प्रतिबिंब का अवलोकन।',
+    'Laid out originally by Babur around 1530 CE as the last of eleven Yamuna gardens; excavated and restored by ASI in the 1990s.',
+    '1530 के दशक में बाबर द्वारा यमुना तट पर विकसित ऐतिहासिक उद्यान।',
+    '6:00 AM - 6:30 PM', 'प्रातः 6:00 से सायं 6:30 बजे',
+    '₹25 Indians, ₹300 Foreigners', '₹25 भारतीय, ₹300 विदेशी',
+    9,
+    'https://images.unsplash.com/photo-1548013146-72479768bada?w=800',
+    ['mehtab bagh', 'agra', 'taj view', 'charbagh', 'sunset', 'मेहताब बाग़']
+  );
+
+  add(
+    'chota_imambara_lucknow',
+    'Chota Imambara & Husainabad Heritage Trail',
+    'छोटा इमामबाड़ा एवं हुसैनाबाद धरोहर',
+    'Lucknow',
+    'लखनऊ',
+    'heritage',
+    'Awadhi Palace of Lights',
+    'अवधी नवाबी वास्तुकला एवं झाड़-फ़ानूस महल',
+    26.8742, 80.9044,
+    'Celebrated as the Palace of Lights for its dazzling Belgian crystal chandeliers and calligraphy facade, paired with the nearby 221-ft Husainabad Clock Tower and Picture Gallery.',
+    'बेल्जियम के भव्य झाड़-फ़ानूसों, सुनहरी सजावट और गुंबदों के कारण "रोशनी का महल" कहलाने वाला अवधी स्थापत्य का रत्न, जिसके निकट घंटाघर और सतखंडा स्थित हैं।',
+    'Exploring Lucknow\'s royal Husainabad corridor—including Chota Imambara chandeliers, Clock Tower, Satkhanda watchtower, and authentic Awadhi heritage walks.',
+    'शाही तालाब में प्रतिबिंबित इमामबाड़ा, देश का सबसे ऊंचा घंटाघर और लखनवी तहज़ीब की सैर।',
+    'Built in 1838 CE by Nawab Muhammad Ali Shah of Awadh as his own mausoleum and grand Shia congregation hall.',
+    '1838 ई. में अवध के तीसरे नवाब मुहम्मद अली शाह द्वारा निर्मित भव्य इमारत।',
+    '6:00 AM - 5:00 PM', 'प्रातः 6:00 से सायं 5:00 बजे',
+    '₹25 Indians, ₹300 Foreigners (Combined Lucknow Heritage ticket)', '₹25 भारतीय, ₹300 विदेशी',
+    9,
+    'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800',
+    ['chota imambara', 'lucknow', 'husainabad', 'awadh', 'clock tower', 'छोटा इमामबाड़ा']
+  );
+
+  add(
+    'rumi_darwaza_lucknow',
+    'Rumi Darwaza (Turkish Gate of Lucknow)',
+    'रूमी दरवाज़ा (लखनऊ का प्रतीक द्वार)',
+    'Lucknow',
+    'लखनऊ',
+    'monument',
+    'Iconic Awadhi Ceremonial Gateway',
+    'लखनऊ का विश्वप्रसिद्ध 60 फीट ऊंचा स्थापत्य द्वार',
+    26.8712, 80.9122,
+    'Standing 60 feet tall between Bara and Chota Imambara, this stucco-carved stone gateway modeled after Istanbul\'s Sublime Porte stands as the official emblem of Lucknow and Uttar Pradesh\'s Awadhi renaissance.',
+    'बड़ा और छोटा इमामबाड़ा के बीच स्थित 60 फीट ऊंचा भव्य द्वार, जो बिना किसी लोहे या लकड़ी के केवल लखौरी ईंटों और चूने से बना लखनऊ का गौरवशाली प्रतीक है।',
+    'Experiencing Old Lucknow\'s iconic monument illuminated at twilight alongside heritage tonga rides and Chowk culinary trails.',
+    'सूर्यास्त के समय रोशन रूमी दरवाज़ा दर्शन और चौक की प्रसिद्ध लखनवी चटोरी गली की सैर।',
+    'Constructed in 1784 CE by Nawab Asaf-ud-Daula under the same famine-relief employment project as Bara Imambara.',
+    '1784 ई. में नवाब आसफ़-उद-दौला द्वारा अकाल राहत परियोजना के अंतर्गत निर्मित।',
+    'Open 24 hours (Exterior illuminated till 10:30 PM)', '24 घंटे खुला (रात्रि प्रकाश सज्जा 10:30 बजे तक)',
+    'Free entry', 'निःशुल्क प्रवेश',
+    9,
+    'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800',
+    ['rumi darwaza', 'lucknow', 'awadh', 'heritage', 'gateway', 'रूमी दरवाज़ा']
+  );
+
+  add(
+    'atala_masjid_jaunpur',
+    'Atala Masjid & Shahi Bridge Heritage',
+    'अटाला मस्जिद एवं शाही पुल (जौनपुर)',
+    'Jaunpur',
+    'जौनपुर',
+    'heritage',
+    'Sharqi Sultanate Architectural Jewel',
+    'शर्की शैली की विश्वप्रसिद्ध ऐतिहासिक धरोहर',
+    25.7525, 82.6876,
+    'Built in 1408 CE atop the foundations of the ancient Atala Devi Temple on the Gomti River, showcasing Jaunpur\'s towering tapered propylon gates that inspired North Indian Indo-Islamic architecture.',
+    'गोमती तट पर 1408 ई. में निर्मित जौनपुर के शर्की स्थापत्य की अनूठी मिसाल, जिसके विशाल भव्य तोरणद्वार और निकटवर्ती मुगलकालीन शाही पुल दर्शनीय हैं।',
+    'Discovering "Shiraz-e-Hind" Jaunpur\'s monumental Sharqi propylon architecture, the 16th-century Shahi Bridge on River Gomti, and Jaunpur\'s famous jasmine attar & Imarti.',
+    '"शिराज़-ए-हिंद" जौनपुर के शर्की स्थापत्य, गोमती पर बने शाही पुल और प्रसिद्ध इमरती व चमेली इत्र परंपरा का अनुभव।',
+    'Completed by Ibrahim Shah Sharqi in 1408 CE using intricately carved pillars; complemented by Munim Khan\'s 1564 Shahi Bridge nearby.',
+    '1408 ई. में इब्राहिम शाह शर्की द्वारा निर्मित; पास ही 1564 ई. का ऐतिहासिक शाही पुल स्थित है।',
+    '7:00 AM - 6:00 PM', 'प्रातः 7:00 से सायं 6:00 बजे',
+    'Free entry', 'निःशुल्क प्रवेश',
+    8,
+    'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800',
+    ['jaunpur', 'atala masjid', 'shahi bridge', 'sharqi', 'gomti', 'heritage', 'जौनपुर']
+  );
+
+  add(
+    'raza_library_rampur',
+    'Rampur Raza Library (Hamid Manzil)',
+    'रामपुर रज़ा लाइब्रेरी एवं हामिद मंज़िल',
+    'Rampur',
+    'रामपुर',
+    'heritage',
+    'National Manuscript & Rare Art Repository',
+    'राष्ट्रीय महत्व का दुर्लभ पांडुलिपि संग्रहालय',
+    28.8027, 79.0268,
+    'An Autonomous Institution of National Importance housing over 17,000 rare Arabic, Persian, Sanskrit, Hindi, and Urdu manuscripts—including Valmiki Ramayana translations and Akbari miniatures—inside a gleaming Indo-European palace.',
+    'भारत सरकार के संस्कृति मंत्रालय के अंतर्गत राष्ट्रीय महत्व का संस्थान, जहाँ 17,000 से अधिक दुर्लभ पांडुलिपियाँ, प्राचीन ताड़पत्र ग्रंथ और मुगल लघुचित्र भव्य हामिद मंज़िल में सुरक्षित हैं।',
+    'Viewing priceless illuminated manuscripts, the historic Durbar Hall ceiling gilded with 24-carat gold leaf, and exploring Rohilkhand\'s literary legacy.',
+    'स्वर्ण-मण्डित दरबार हॉल, दुर्लभ संस्कृत-फ़ारसी पांडुलिपियां और रूहेलखंड की साहित्यिक धरोहर।',
+    'Founded in 1774 CE by Nawab Faizullah Khan of Rampur; Hamid Manzil completed in 1904 CE under Nawab Hamid Ali Khan.',
+    '1774 ई. में नवाब फैज़ुल्लाह खान द्वारा स्थापित विश्वस्तरीय पांडुलिपि पुस्तकालय।',
+    '10:00 AM - 5:00 PM (Closed Fridays & National Holidays)', 'प्रातः 10:00 से सायं 5:00 बजे (शुक्रवार बंद)',
+    'Free entry (ID card required for Museum Wing)', 'निःशुल्क प्रवेश (पहचान पत्र आवश्यक)',
+    9,
+    'https://images.unsplash.com/photo-1548013146-72479768bada?w=800',
+    ['rampur', 'raza library', 'manuscripts', 'rohilkhand', 'heritage', 'museum', 'रामपुर रज़ा लाइब्रेरी']
+  );
+
+  add(
+    'anand_bhawan_prayagraj',
+    'Anand Bhawan & Swaraj Bhawan Museum',
+    'आनंद भवन एवं स्वराज भवन संग्रहालय (प्रयागराज)',
+    'Prayagraj',
+    'प्रयागराज',
+    'monument',
+    'Indian Independence Movement Heritage House',
+    'भारतीय स्वाधीनता संग्राम की ऐतिहासिक धरोहर',
+    25.4628, 81.8601,
+    'The historic ancestral residence and museum in Prayagraj preserving original artifacts, letters, and chambers where Mahatma Gandhi, Motilal Nehru, Jawaharlal Nehru, and freedom leaders shaped India\'s independence movement.',
+    'प्रयागराज स्थित ऐतिहासिक स्वाधीनता संग्रहालय, जहाँ महात्मा गांधी, मोतीलाल नेहरू और स्वतंत्रता सेनानियों से जुड़ी दुर्लभ वस्तुएं, पत्र और ऐतिहासिक कक्ष आज भी सुरक्षित हैं।',
+    'Walking through living rooms of modern Indian history and attending the adjoining Jawahar Planetarium science shows in Prayagraj.',
+    'स्वाधीनता आंदोलन के ऐतिहासिक कक्षों का अवलोकन एवं परिसर स्थित जवाहर तारामंडल शो।',
+    'Built by Motilal Nehru in 1930 after donating the adjacent Swaraj Bhawan (1899) to the Indian National Congress.',
+    '1930 में मोतीलाल नेहरू द्वारा निर्मित; पास ही 1899 का स्वराज भवन स्थित है।',
+    '9:30 AM - 5:00 PM (Closed Mondays)', 'प्रातः 9:30 से सायं 5:00 बजे (सोमवार बंद)',
+    '₹20 Museum entry (Ground floor & First floor separate nominal pass)', '₹20 संग्रहालय प्रवेश',
+    9,
+    'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800',
+    ['anand bhawan', 'swaraj bhawan', 'prayagraj', 'allahabad', 'freedom movement', 'museum', 'आनंद भवन']
+  );
+
+  add(
+    'devipatan_shaktipeeth_balrampur',
+    'Maa Pateshwari Devi Patan Shaktipeeth',
+    'माँ पाटेश्वरी देवीपाटन शक्तिपीठ (बलरामपुर)',
+    'Balrampur',
+    'बलरामपुर',
+    'temple',
+    'Ancient Shaktipeeth & Nath Tradition Shrine',
+    '51 शक्तिपीठों में प्रतिष्ठित सिद्ध पीठ',
+    27.5471, 82.4235,
+    'Located in Tulsipur (Balrampur) near the Nepal Terai foothills, revered as one of the sacred 51 Shaktipeeths where Goddess Sati\'s left shoulder fell, closely associated with Guru Gorakhnath and Surya Kund.',
+    'बलरामपुर के तुलसीपुर में स्थित 51 शक्तिपीठों में एक अत्यंत पावन स्थल, जहाँ माता सती का वाम स्कंध गिरा था; यहाँ अखंड ज्योति, सूर्य कुंड और नाथ पंथ का प्राचीन मठ विराजमान है।',
+    'Pilgrimage during Chaitra and Sharadiya Navratri fairs, bathing rituals near ancient Surya Kund, and combining Terai spiritual circuits toward Shravasti.',
+    'चैत्र व शारदीय नवरात्रि मेले, अखंड धूना दर्शन तथा निकटवर्ती श्रावस्ती बौद्ध परिपथ की यात्रा।',
+    'Venerated since Puranic times and historically associated with Guru Gorakhnath; closely linked to the Gorakhnath Math tradition.',
+    'पौराणिक शक्तिपीठ एवं गुरु गोरखनाथ से जुड़ा प्राचीन तपोवन स्थल।',
+    '5:00 AM - 9:30 PM', 'प्रातः 5:00 से रात्रि 9:30 बजे',
+    'Free entry', 'निःशुल्क प्रवेश',
+    8,
+    'https://images.unsplash.com/photo-1545231027-637d2f6210f8?w=800',
+    ['devipatan', 'pateshwari', 'balrampur', 'shaktipeeth', 'gorakhnath', 'terai', 'devi', 'देवीपाटन']
+  );
+
+  add(
+    'shukratirth_muzaffarnagar',
+    'Shukratirth Sacred Banyan & Ganga Dham',
+    'शुक्रतीर्थ प्राचीन अक्षयवट एवं गंगा धाम',
+    'Muzaffarnagar',
+    'मुज़फ़्फ़रनगर',
+    'temple',
+    'Birthplace of Srimad Bhagavatam Katha',
+    'श्रीमद्भागवत कथा की पावन उद्गम स्थली',
+    29.4616, 77.9628,
+    'Venerable riverine tirtha along the Ganga canal stream housing a sacred 5,100-year-old Akshaya Vat (immortal banyan tree) under which Sage Shukadeva recited the Srimad Bhagavatam to King Parikshit.',
+    'पश्चिमी उत्तर प्रदेश के मुज़फ़्फ़रनगर स्थित पावन तीर्थ, जहाँ 5,100 वर्ष पुराने अक्षयवट वृक्ष के नीचे महर्षि शुकदेव जी ने राजा परीक्षित को सर्वप्रथम श्रीमद्भागवत कथा सुनाई थी।',
+    'Meditating beneath the monumental immortal Banyan tree, visiting the colossal Hanuman & Shiva temples, and taking holy dips during Kartik Purnima.',
+    'हजारों वर्ष प्राचीन अक्षयवट की परिक्रमा, भव्य हनुमद्धाम दर्शन और कार्तिक गंगा स्नान।',
+    'Revered in the Srimad Bhagavatam and Mahabharata traditions as Shukdev Ashram on the banks of ancient Ganga.',
+    'श्रीमद्भागवत महापुराण की प्रथम कथा स्थली के रूप में प्रसिद्ध तीर्थ।',
+    '5:00 AM - 8:30 PM', 'प्रातः 5:00 से रात्रि 8:30 बजे',
+    'Free entry', 'निःशुल्क प्रवेश',
+    9,
+    'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800',
+    ['shukratirth', 'muzaffarnagar', 'bhagavatam', 'akshaya vat', 'shukadeva', 'west up', 'शुक्रतीर्थ']
   );
 
   return places;

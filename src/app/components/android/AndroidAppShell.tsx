@@ -12,7 +12,8 @@ import {
   ShieldCheck,
   ShieldAlert,
   Sparkles,
-  Info
+  Info,
+  Landmark
 } from 'lucide-react';
 import { toast } from 'sonner';
 import darshan360Logo from '../../../images/darshan-360-logo.png';
@@ -21,8 +22,9 @@ import { ChatPanel } from '../ChatPanel';
 import { NewsPanel } from '../NewsPanel';
 import { CopilotTimeline } from '../CopilotTimeline';
 import { WomenSafetyPanel } from '../WomenSafetyPanel';
+import { UPSitesShowcase } from '../UPSitesShowcase';
 import type { TripItinerary } from '../../services/copilotService';
-import type { UttarPradeshDestination } from '../../../data/up-comprehensive-database';
+import type { UPPlace } from '../../services/uttarPradeshService';
 
 interface AndroidAppShellProps {
   theme: 'morning' | 'evening';
@@ -38,7 +40,7 @@ interface AndroidAppShellProps {
   onClearExternalPrompt: () => void;
   onFocusMapLocation: (coords: [number, number], routeWaypoints?: [number, number][]) => void;
   onSelectPlaceForChat: (prompt: string) => void;
-  onAddPlaceToItinerary: (place: any) => void;
+  onAddPlaceToItinerary: (place: UPPlace) => void;
 }
 
 export function AndroidAppShell({
@@ -57,7 +59,7 @@ export function AndroidAppShell({
   onSelectPlaceForChat,
   onAddPlaceToItinerary
 }: AndroidAppShellProps) {
-  const [activeTab, setActiveTab] = useState<'map' | 'chat' | 'copilot' | 'news' | 'safety'>('map');
+  const [activeTab, setActiveTab] = useState<'map' | 'sites' | 'chat' | 'copilot' | 'news' | 'safety'>('map');
   const [isCopilotDrawerOpen, setIsCopilotDrawerOpen] = useState(false);
   const lastBackPressRef = useRef<number>(0);
 
@@ -96,13 +98,20 @@ export function AndroidAppShell({
     };
   }, [activeTab, isCopilotDrawerOpen, language]);
 
-  // Tab configuration
+  // Tab configuration (Clean 5-dock Android bar; Dispatches & Emergency 1090 in top bar)
   const tabs = [
     {
       id: 'map' as const,
       labelEn: 'Explore',
-      labelHi: 'दर्शन',
+      labelHi: 'मानचित्र',
       icon: MapIcon,
+      badge: null
+    },
+    {
+      id: 'sites' as const,
+      labelEn: 'UP Atlas',
+      labelHi: 'यूपी धरोहर',
+      icon: Landmark,
       badge: null
     },
     {
@@ -110,28 +119,21 @@ export function AndroidAppShell({
       labelEn: 'Disha AI',
       labelHi: 'दिशा AI',
       icon: MessageSquare,
-      badge: 'AI'
+      badge: null
     },
     {
       id: 'copilot' as const,
       labelEn: 'Copilot',
       labelHi: 'कोपायलट',
       icon: Route,
-      badge: activeItinerary ? `${activeItinerary.places.length}` : null
-    },
-    {
-      id: 'news' as const,
-      labelEn: 'Bulletins',
-      labelHi: 'बुलेटिन',
-      icon: Newspaper,
-      badge: 'Live'
+      badge: activeItinerary ? `${activeItinerary.stops.length}` : null
     },
     {
       id: 'safety' as const,
-      labelEn: 'Safety',
+      labelEn: '1090 SOS',
       labelHi: 'सुरक्षा',
       icon: ShieldAlert,
-      badge: '1090'
+      badge: null
     }
   ];
 
@@ -140,7 +142,7 @@ export function AndroidAppShell({
       {/* Material 3 Android Status Bar & Top App Bar */}
       <header className="w-full flex-shrink-0 z-40 bg-[var(--bg-secondary)]/90 backdrop-blur-md border-b border-[var(--glass-border)] pt-[max(0.6rem,env(safe-area-inset-top))] px-3.5 pb-2.5 shadow-xs">
         <div className="flex items-center justify-between gap-2">
-          {/* Brand Identity & MP Tourism Crest */}
+          {/* Brand Identity & UP Tourism Crest */}
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-xl bg-white p-0.5 shadow-xs flex-shrink-0 overflow-hidden border border-[var(--glass-border)] flex items-center justify-center">
               <img src={darshan360Logo} alt="Darshan 360 logo" className="w-full h-full object-contain" />
@@ -151,13 +153,13 @@ export function AndroidAppShell({
                   DARSHAN 360°
                 </h1>
                 <span className="text-[9px] font-semibold tracking-wider px-1.5 py-0.2 rounded-full bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border border-[var(--accent-primary)]/20 uppercase">
-                  D360
+                  UP
                 </span>
               </div>
               <div className="flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
                 <p className="text-[10px] font-medium text-[var(--text-secondary)] truncate">
-                  {language === 'hi' ? 'दर्शन 360 • टीम सृजन (प्रॉब्लम 4)' : 'Darshan 360 • Team Srajan'}
+                  {language === 'hi' ? 'उत्तर प्रदेश यात्रा सहायता प्रणाली' : 'Uttar Pradesh Travel Support'}
                 </p>
               </div>
             </div>
@@ -199,14 +201,31 @@ export function AndroidAppShell({
               )}
             </button>
 
+            {/* Dispatches Quick Toggle */}
+            <button
+              onClick={() => setActiveTab('news')}
+              className={`p-1.5 rounded-lg border text-xs flex items-center justify-center active:scale-95 transition cursor-pointer ${
+                activeTab === 'news'
+                  ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                  : 'border-[var(--glass-border)] text-[var(--text-primary)]'
+              }`}
+              title={language === 'hi' ? 'यात्रा बुलेटिन' : 'UP Dispatches'}
+            >
+              <Newspaper className="w-3.5 h-3.5" />
+            </button>
+
             {/* Women Safety 1090 SOS Button */}
             <button
               onClick={() => setActiveTab('safety')}
-              className="p-1.5 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-500 shadow-xs flex items-center justify-center active:scale-95 transition-transform cursor-pointer relative"
-              title={language === 'hi' ? 'महिला सुरक्षा पोर्टल' : 'Women Safety Portal'}
+              className={`px-2 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 active:scale-95 transition cursor-pointer ${
+                activeTab === 'safety'
+                  ? 'bg-rose-700 text-white border-rose-700'
+                  : 'bg-rose-700/10 border-rose-700/30 text-rose-700 dark:text-rose-400'
+              }`}
+              title={language === 'hi' ? 'महिला सुरक्षा पोर्टल' : 'Women Safety 1090'}
             >
-              <ShieldAlert className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 absolute -top-0.5 -right-0.5 animate-ping" />
+              <ShieldAlert className="w-3.5 h-3.5" />
+              <span>1090</span>
             </button>
           </div>
         </div>
@@ -232,6 +251,23 @@ export function AndroidAppShell({
           />
         </div>
 
+        {/* Tab 1b: UP Heritage Atlas */}
+        <div className={`w-full h-full absolute inset-0 overflow-hidden ${activeTab === 'sites' ? 'block' : 'hidden'}`}>
+          <UPSitesShowcase
+            theme={theme}
+            language={language}
+            onFocusMapLocation={(coords) => {
+              onFocusMapLocation(coords);
+              setActiveTab('map');
+            }}
+            onAskAI={(prompt) => {
+              onSelectPlaceForChat(prompt);
+              setActiveTab('chat');
+            }}
+            onAddPlaceToItinerary={onAddPlaceToItinerary}
+          />
+        </div>
+
         {/* Tab 2: Disha AI Concierge View */}
         <div className={`w-full h-full absolute inset-0 flex flex-col ${activeTab === 'chat' ? 'block' : 'hidden'}`}>
           <ChatPanel
@@ -253,7 +289,7 @@ export function AndroidAppShell({
         </div>
 
         {/* Tab 3: Trip Copilot Timeline View */}
-        <div className={`w-full h-full absolute inset-0 overflow-y-auto ${activeTab === 'copilot' ? 'block' : 'hidden'} p-3 pb-24`}>
+        <div className={`w-full h-full absolute inset-0 overflow-y-auto ${activeTab === 'copilot' ? 'block' : 'hidden'} p-3 pb-6`}>
           <div className="max-w-xl mx-auto flex flex-col gap-3">
             <div className="flex items-center justify-between px-1">
               <div>
@@ -276,12 +312,13 @@ export function AndroidAppShell({
                   isOpen={true}
                   onToggleOpen={() => {}}
                   onUpdateItinerary={onUpdateItinerary}
+                  onClearItinerary={() => onUpdateItinerary(null)}
                   language={language}
-                  onFocusPlace={(coords) => {
+                  onFocusStop={(coords) => {
                     onFocusMapLocation(coords);
                     setActiveTab('map');
                   }}
-                  onAskDishaAI={(prompt) => {
+                  onAskAIAboutStop={(prompt) => {
                     onSelectPlaceForChat(prompt);
                     setActiveTab('chat');
                   }}
@@ -298,16 +335,16 @@ export function AndroidAppShell({
                   </h3>
                   <p className="text-xs text-[var(--text-secondary)] mt-1 max-w-xs mx-auto">
                     {language === 'hi'
-                      ? 'दिशा AI से कहें: "4 घंटे का बटेश्वर-मितावली हेरिटेज रूट बनाओ" या मानचित्र से स्थान जोड़ें।'
-                      : 'Ask Disha AI: "Plan a 4-hour Bateshwar & Mitawali trip" or tap any place card to begin.'}
+                      ? 'दिशा AI से कहें: "4 घंटे का अयोध्या धाम या काशी घाट रूट बनाओ" या मानचित्र से स्थान जोड़ें।'
+                      : 'Ask Disha AI: "Plan a 4-hour Ayodhya or Kashi ghat trip" or tap any UP site card to begin.'}
                   </p>
                 </div>
                 <button
                   onClick={() => {
                     onSelectPlaceForChat(
                       language === 'hi'
-                        ? 'कृपया मेरे लिए मध्य प्रदेश का एक बेहतरीन 4 घंटे का यात्रा प्लान बनाएं।'
-                        : 'Please plan a curated 4-hour heritage trip for me.'
+                        ? 'कृपया मेरे लिए उत्तर प्रदेश का एक बेहतरीन 4 घंटे का अयोध्या-काशी यात्रा प्लान बनाएं।'
+                        : 'Please plan a curated 4-hour Ayodhya or Kashi heritage trip for me.'
                     );
                     setActiveTab('chat');
                   }}
@@ -321,7 +358,7 @@ export function AndroidAppShell({
         </div>
 
         {/* Tab 4: Live Travel Bulletins & Crowd Advisory */}
-        <div className={`w-full h-full absolute inset-0 overflow-hidden ${activeTab === 'news' ? 'block' : 'hidden'} pb-20`}>
+        <div className={`w-full h-full absolute inset-0 overflow-hidden ${activeTab === 'news' ? 'block' : 'hidden'}`}>
           <NewsPanel
             theme={theme}
             language={language}
@@ -333,7 +370,7 @@ export function AndroidAppShell({
         </div>
 
         {/* Tab 5: Women Safety 1090 & Location Access */}
-        <div className={`w-full h-full absolute inset-0 overflow-hidden ${activeTab === 'safety' ? 'block' : 'hidden'} pb-20`}>
+        <div className={`w-full h-full absolute inset-0 overflow-hidden ${activeTab === 'safety' ? 'block' : 'hidden'}`}>
           <WomenSafetyPanel
             theme={theme}
             language={language}

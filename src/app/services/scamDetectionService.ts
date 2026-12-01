@@ -1,7 +1,43 @@
 // Scam Detection Service
 // Detects potential scam patterns in user messages and provides safety alerts
 
-import { detectPotentialScams, getSafetyAdvisory, getAllScams, getEmergencyNumbers } from './madhyaPradeshService';
+import { UP_SCAM_ADVISORIES } from './uttarPradeshService';
+
+function getEmergencyNumbers(): Record<string, string> {
+  return {
+    tourist_police: '1363',
+    tourism_helpline: '1800-180-5145',
+    women_helpline: '1090',
+    general_police: '112',
+    ambulance: '108'
+  };
+}
+
+function getSafetyAdvisory() {
+  return {
+    emergency_numbers: getEmergencyNumbers(),
+    common_risky_situations: UP_SCAM_ADVISORIES.map(s => ({
+      situation: `${s.city}: ${s.title.en}`,
+      response: s.howToAvoid.en,
+      helpline: s.helpline
+    }))
+  };
+}
+
+function detectPotentialScams(userMessage: string) {
+  const lower = userMessage.toLowerCase();
+  return UP_SCAM_ADVISORIES.filter(
+    s =>
+      lower.includes(s.city.toLowerCase()) ||
+      s.title.en.toLowerCase().split(' ').some(w => w.length > 4 && lower.includes(w))
+  ).map(s => ({
+    id: s.id,
+    type: s.title.en,
+    description: s.description.en,
+    what_to_do: [s.howToAvoid.en],
+    emergency_contact: s.helpline
+  }));
+}
 
 interface ScamAlert {
   type: string;

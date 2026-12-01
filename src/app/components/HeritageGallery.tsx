@@ -15,57 +15,57 @@ interface HeritageImage {
 const heritageImages: HeritageImage[] = [
   {
     id: 1,
-    title: 'Gwalior Fort',
-    location: 'Gwalior, Madhya Pradesh',
-    description: 'Magnificent hilltop fort with stunning views and rich history. UNESCO World Heritage Site featuring ancient palaces and temples.',
-    image: 'https://share.google/X8NHyjqXia9NxDNMq',
-    rating: 4.8,
-    category: 'Fort'
+    title: 'Kashi Vishwanath & Dashashwamedh',
+    location: 'Varanasi, Uttar Pradesh',
+    description: 'Sacred waterfront ghats of eternal Kashi hosting timeless evening Ganga Aarti, sunrise boats, and the grand Vishwanath Corridor.',
+    image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80',
+    rating: 4.9,
+    category: 'Ghat'
   },
   {
     id: 2,
-    title: 'Sas Bahu Temple',
-    location: 'Gwalior, Madhya Pradesh',
-    description: 'Beautiful 11th-century temple complex showcasing intricate carvings and architectural marvel of the Gurjara-Pratihara dynasty.',
-    image: 'https://share.google/Y4YswGCnZYrAaeVmx',
-    rating: 4.6,
+    title: 'Shri Ram Janmabhoomi Dham',
+    location: 'Ayodhya, Uttar Pradesh',
+    description: 'Magnificent pink-sandstone Nagara architecture beside the holy Saryu River where Deepotsav illuminates thousands of earthen lamps.',
+    image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&q=80',
+    rating: 4.9,
     category: 'Temple'
   },
   {
     id: 3,
-    title: 'Jai Vilas Palace',
-    location: 'Gwalior, Madhya Pradesh',
-    description: 'Opulent palace blending European and Indian architecture, home to the famous Durbar Hall with crystal chandeliers.',
-    image: 'https://share.google/cioEkaSMNaN7khjP3',
-    rating: 4.7,
-    category: 'Palace'
+    title: 'Taj Mahal & Mehtab Bagh',
+    location: 'Agra, Uttar Pradesh',
+    description: 'Iconic UNESCO white Makrana marble monument on the Yamuna riverbank, paired with serene sunset gardens across the water.',
+    image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80',
+    rating: 4.9,
+    category: 'UNESCO'
   },
   {
     id: 4,
-    title: 'Orchha Palace Complex',
-    location: 'Orchha, Madhya Pradesh',
-    description: 'Royal palaces of the Bundela dynasty featuring stunning architecture, frescoes, and historical significance.',
-    image: 'https://share.google/1YUfb5srd0NKJ0QYE',
-    rating: 4.9,
-    category: 'Palace'
+    title: 'Bara Imambara & Rumi Darwaza',
+    location: 'Lucknow, Uttar Pradesh',
+    description: '1784 Awadhi architectural marvel famed for its column-free central vaulted hall, acoustic Bhulbhulaiya maze, and ceremonial gateway.',
+    image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80',
+    rating: 4.8,
+    category: 'Heritage'
   },
   {
     id: 5,
-    title: 'Ram Raja Temple',
-    location: 'Orchha, Madhya Pradesh',
-    description: 'Unique temple where Lord Rama is worshipped as a king, featuring beautiful architecture and cultural heritage.',
-    image: 'https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=600',
-    rating: 4.5,
-    category: 'Temple'
+    title: 'Jhansi Fort & Kalinjar Bastion',
+    location: 'Bundelkhand, Uttar Pradesh',
+    description: 'Legendary hilltop citadel of Rani Lakshmibai alongside Chandela rock-cut sculptures at Kalinjar and Gupta-era Deogarh.',
+    image: 'https://images.unsplash.com/photo-1590077428593-a55bb07c4665?w=800&q=80',
+    rating: 4.7,
+    category: 'Fort'
   },
   {
     id: 6,
-    title: 'Gwalior Fort Walls',
-    location: 'Gwalior, Madhya Pradesh',
-    description: 'Impressive fortification walls stretching over 3km, offering panoramic views of the surrounding landscape.',
-    image: 'https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=600',
-    rating: 4.4,
-    category: 'Fort'
+    title: 'Bateshwar 101 Yamuna Ghats',
+    location: 'Agra District, Uttar Pradesh',
+    description: 'Quiet crescent bend of the Yamuna lined with 101 Bhadawar-era Shiva temples and ancient Jain shrines of Shauripur.',
+    image: 'https://images.unsplash.com/photo-1571536802807-30451e3955d8?w=800&q=80',
+    rating: 4.7,
+    category: 'Hidden Gem'
   }
 ];
 

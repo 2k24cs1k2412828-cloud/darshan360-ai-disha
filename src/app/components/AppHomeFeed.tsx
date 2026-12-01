@@ -1,45 +1,34 @@
-import React, { useState } from 'react';
-import { 
-  Compass, 
-  Map as MapIcon, 
-  MessageSquare, 
-  Scale, 
-  ShieldAlert, 
-  Flame, 
-  Sparkles, 
-  ArrowRight, 
-  PhoneCall, 
-  CheckCircle2, 
-  Star, 
-  Clock, 
-  MapPin, 
-  Search, 
-  Mic, 
-  Bus, 
-  Train, 
-  Car, 
-  Hotel, 
-  Plane, 
-  ShieldCheck, 
-  ChevronRight, 
-  Bell, 
-  Sunrise, 
-  Moon, 
-  Globe, 
-  User, 
-  LogIn, 
-  Zap, 
-  Navigation, 
-  Route, 
-  TrendingUp, 
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  MapPin,
+  Map as MapIcon,
+  Scale,
+  MessageSquare,
+  ShieldAlert,
+  ArrowRight,
+  Search,
+  Bus,
+  Train,
+  Car,
+  Flame,
+  Clock,
+  ChevronRight,
+  Route,
+  Mic,
   Volume2,
-  VolumeX
+  VolumeX,
+  Compass,
+  Newspaper,
+  Landmark,
+  ArrowUpRight
 } from 'lucide-react';
-import darshanLogo from '../../images/WhatsApp_Image_2025-11-27_at_2.16.38_PM-removebg-preview.png';
 import { type UserProfile } from '../services/firebaseAuthService';
 
 interface AppHomeFeedProps {
-  onNavigateTab: (tab: 'home' | 'map' | 'compare' | 'chat' | 'safety' | 'copilot', prompt?: string) => void;
+  onNavigateTab: (
+    tab: 'home' | 'map' | 'sites' | 'compare' | 'chat' | 'safety' | 'copilot',
+    prompt?: string
+  ) => void;
   onOpenAuth: (mode?: 'signin' | 'signup') => void;
   currentUser: UserProfile | null;
   language: 'en' | 'hi';
@@ -52,49 +41,46 @@ interface AppHomeFeedProps {
 
 export const AppHomeFeed: React.FC<AppHomeFeedProps> = ({
   onNavigateTab,
-  onOpenAuth,
   currentUser,
   language,
-  setLanguage,
-  theme,
-  toggleTheme,
-  onSelectPlaceForChat,
   onFocusMapLocation,
 }) => {
   const isHindi = language === 'hi';
   const [searchQuery, setSearchQuery] = useState('');
-  const [quickOrigin, setQuickOrigin] = useState('Kanpur');
-  const [quickDest, setQuickDest] = useState('Varanasi');
   const [isPlayingChant, setIsPlayingChant] = useState(false);
-  const audioCtxRef = React.useRef<AudioContext | null>(null);
-  const intervalRef = React.useRef<number | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const intervalRef = useRef<number | null>(null);
 
   const playBellStroke = () => {
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioContextClass =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!audioCtxRef.current) {
-        audioCtxRef.current = new AudioCtx();
+        audioCtxRef.current = new AudioContextClass();
       }
       const ctx = audioCtxRef.current;
-      if (ctx.state === 'suspended') {
-        ctx.resume();
-      }
+      if (ctx.state === 'suspended') ctx.resume();
+
       const now = ctx.currentTime;
-      [520, 1040, 1560].forEach((freq, i) => {
+      const playTone = (freq: number, vol: number, dur: number) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, now);
-        const initialVol = 0.12 / (i + 1);
-        gain.gain.setValueAtTime(initialVol, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 2.2);
-      });
+        osc.stop(now + dur);
+      };
+
+      playTone(432, 0.1, 2.2);
+      playTone(864, 0.04, 1.4);
+      playTone(1296, 0.02, 0.8);
     } catch {
-      // Audio context safety
+      // Audio playback blocked before user gesture
     }
   };
 
@@ -109,499 +95,576 @@ export const AppHomeFeed: React.FC<AppHomeFeedProps> = ({
     }
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
   }, []);
 
-  const popularDestinations = [
+  const curatedDestinations = [
     {
       id: 'ayodhya',
       nameEn: 'Ayodhya Dham',
       nameHi: 'अयोध्या धाम',
-      subtitleEn: 'Ram Janmabhoomi & Saryu',
+      districtEn: 'Ayodhya • 15m wait',
+      districtHi: 'अयोध्या • 15 मि. प्रतीक्षा',
+      subtitleEn: 'Shri Ram Janmabhoomi & Saryu',
       subtitleHi: 'श्री राम जन्मभूमि व सरयू',
-      image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=80',
-      crowdEn: 'Smooth • 15m wait',
-      crowdHi: 'सुगम • 15 मि. प्रतीक्षा',
-      tag: 'Grand Temple',
-      badgeColor: 'bg-amber-500/20 text-amber-700 dark:text-amber-300',
-      coordinates: [26.7922, 82.1998] as [number, number]
+      image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=900&q=80',
+      category: isHindi ? 'तीर्थ धाम' : 'Sacred Shrine',
+      coordinates: [26.7956, 82.1943] as [number, number]
     },
     {
       id: 'varanasi',
-      nameEn: 'Kashi Vishwanath',
-      nameHi: 'काशी विश्वनाथ',
-      subtitleEn: 'Dashashwamedh Maha Aarti',
-      subtitleHi: 'दशाश्वमेध महा आरती',
-      image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=600&q=80',
-      crowdEn: 'Moderate • Aarti 6:45 PM',
-      crowdHi: 'मध्यम • आरती 6:45 शाम',
-      tag: 'Sacred Ghats',
-      badgeColor: 'bg-orange-500/20 text-orange-700 dark:text-orange-300',
-      coordinates: [25.3109, 83.0104] as [number, number]
+      nameEn: 'Kashi & 84 Ghats',
+      nameHi: 'काशी एवं 84 घाट',
+      districtEn: 'Varanasi • Aarti 18:45',
+      districtHi: 'वाराणसी • आरती 18:45',
+      subtitleEn: 'Vishwanath Corridor & Ganga',
+      subtitleHi: 'विश्वनाथ धाम व गंगा आरती',
+      image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=900&q=80',
+      category: isHindi ? 'ज्योतिर्लिंग' : 'Jyotirlinga',
+      coordinates: [25.3109, 83.0107] as [number, number]
+    },
+    {
+      id: 'agra',
+      nameEn: 'Agra & Bateshwar',
+      nameHi: 'आगरा एवं बटेश्वर',
+      districtEn: 'Agra • UNESCO + 101 Ghats',
+      districtHi: 'आगरा • ताज व 101 घाट',
+      subtitleEn: 'Taj Mahal, Sikri & Yamuna',
+      subtitleHi: 'ताज, सीकरी व यमुना मंदिर',
+      image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900&q=80',
+      category: isHindi ? 'विश्व धरोहर' : 'Heritage',
+      coordinates: [27.1751, 78.0421] as [number, number]
+    },
+    {
+      id: 'lucknow',
+      nameEn: 'Awadh Heritage',
+      nameHi: 'अवध विरासत',
+      districtEn: 'Lucknow • Open Daily',
+      districtHi: 'लखनऊ • खुला परिसर',
+      subtitleEn: 'Bara Imambara & Rumi Gate',
+      subtitleHi: 'बड़ा इमामबाड़ा व रूमी द्वार',
+      image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=900&q=80',
+      category: isHindi ? 'स्थापत्य' : 'Architecture',
+      coordinates: [26.869, 80.9128] as [number, number]
+    },
+    {
+      id: 'kalinjar',
+      nameEn: 'Jhansi & Kalinjar',
+      nameHi: 'झांसी व कालिंजर',
+      districtEn: 'Bundelkhand UP • Peaceful',
+      districtHi: 'बुंदेलखंड यूपी • शांत',
+      subtitleEn: 'Hill Forts & 500 CE Deogarh',
+      subtitleHi: 'वीर दुर्ग व गुप्तकालीन देवगढ़',
+      image: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=900&q=80',
+      category: isHindi ? 'अनदेखा रत्न' : 'Hidden Gem',
+      coordinates: [24.996, 80.478] as [number, number]
     },
     {
       id: 'mathura',
       nameEn: 'Mathura & Vrindavan',
       nameHi: 'मथुरा व वृंदावन',
-      subtitleEn: 'Banke Bihari & Janmasthan',
-      subtitleHi: 'बांके बिहारी व जन्मस्थान',
-      image: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=600&q=80',
-      crowdEn: 'Normal • Open till 9:30 PM',
-      crowdHi: 'सामान्य • रात 9:30 तक',
-      tag: 'Brij Bhoomi',
-      badgeColor: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300',
-      coordinates: [27.5050, 77.6830] as [number, number]
-    },
-    {
-      id: 'lucknow',
-      nameEn: 'Lucknow Heritage',
-      nameHi: 'लखनऊ हेरिटेज',
-      subtitleEn: 'Bara Imambara & Tunday',
-      subtitleHi: 'बड़ा इमामबाड़ा व स्वाद',
-      image: 'https://images.unsplash.com/photo-1608958435020-e8a7109ba809?w=600&q=80',
-      crowdEn: 'Comfortable • Food Trail',
-      crowdHi: 'सुखद • स्ट्रीट फूड वॉक',
-      tag: 'Culture',
-      badgeColor: 'bg-blue-500/20 text-blue-700 dark:text-blue-300',
-      coordinates: [26.8690, 80.9130] as [number, number]
+      districtEn: 'Braj Bhoomi • Smooth',
+      districtHi: 'ब्रजभूमि • सुगम',
+      subtitleEn: 'Bankey Bihari & Prem Mandir',
+      subtitleHi: 'बांके बिहारी व प्रेम मंदिर',
+      image: 'https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=900&q=80',
+      category: isHindi ? 'ब्रज परिक्रमा' : 'Braj Circuit',
+      coordinates: [27.5816, 77.6974] as [number, number]
     }
   ];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchQuery.trim()) {
-      onNavigateTab('map');
+      onNavigateTab('sites');
       return;
     }
-    onNavigateTab('chat', `Tell me about ${searchQuery.trim()} and plan a trip.`);
+    onNavigateTab('chat', `Plan a detailed Uttar Pradesh guide for ${searchQuery.trim()}.`);
   };
 
+  const firstName = currentUser?.displayName?.split(' ')[0];
+
+  const quickTools = [
+    {
+      id: 'sites',
+      labelEn: 'UP Atlas',
+      labelHi: 'यूपी एटलस',
+      subEn: '75 Districts',
+      subHi: 'धरोहर सूची',
+      icon: Landmark,
+      action: () => onNavigateTab('sites')
+    },
+    {
+      id: 'map',
+      labelEn: 'Route Map',
+      labelHi: 'मानचित्र',
+      subEn: 'GPS & Ghats',
+      subHi: 'रूट खोजें',
+      icon: MapIcon,
+      action: () => onNavigateTab('map')
+    },
+    {
+      id: 'compare',
+      labelEn: 'Compare Fares',
+      labelHi: 'किराया तुलना',
+      subEn: 'Bus · Train · Cab',
+      subHi: 'यूपी परिवहन',
+      icon: Scale,
+      action: () => onNavigateTab('compare')
+    },
+    {
+      id: 'dispatches',
+      labelEn: 'Live Crowd',
+      labelHi: 'भीड़ स्थिति',
+      subEn: '25+ Districts',
+      subHi: 'बुलेटिन',
+      icon: Newspaper,
+      action: () => onNavigateTab('home', 'news')
+    },
+    {
+      id: 'copilot',
+      labelEn: 'Trip Copilot',
+      labelHi: 'कोपायलट',
+      subEn: 'Time Guard',
+      subHi: 'यात्रा योजना',
+      icon: Route,
+      action: () => onNavigateTab('copilot')
+    }
+  ];
+
+  const expressItineraries = [
+    {
+      num: '01',
+      duration: '3h',
+      titleEn: 'Kashi Express · Station Return',
+      titleHi: '3-घंटे काशी एक्सप्रेस · स्टेशन वापसी',
+      subEn: 'Varanasi Cantt -> Kashi Vishwanath -> Dashashwamedh Aarti',
+      subHi: 'कैंट स्टेशन से विश्वनाथ धाम व शाम गंगा आरती',
+      prompt:
+        'I have 3 hours in Varanasi near Cantt railway station and need to return in 3 hours. Plan an itinerary covering Kashi Vishwanath, ghats, and street food.'
+    },
+    {
+      num: '02',
+      duration: '4h',
+      titleEn: 'Ayodhya Dham Temple Loop',
+      titleHi: '4-घंटे अयोध्या धाम व सरयू आरती',
+      subEn: 'Ram Janmabhoomi -> Hanumangarhi -> Saryu Naya Ghat',
+      subHi: 'श्री राम जन्मभूमि, हनुमानगढ़ी व सरयू नया घाट',
+      prompt:
+        'I have 4 hours in Ayodhya. Plan a time-based route for Ram Mandir, Hanumangarhi, and Saryu Aarti.'
+    },
+    {
+      num: '03',
+      duration: '5h',
+      titleEn: 'Lucknow Awadh & Culinary Walk',
+      titleHi: 'लखनऊ अवध धरोहर व स्वाद वॉक',
+      subEn: 'Bara Imambara -> Rumi Darwaza -> Chowk Food Alley',
+      subHi: 'बड़ा इमामबाड़ा, रूमी दरवाज़ा व चौक व्यंजन गली',
+      prompt:
+        'Create a 4-hour Lucknow heritage and food trail from Charbagh station covering Bara Imambara, Rumi Darwaza and traditional Chowk cuisine.'
+    }
+  ];
+
   return (
-    <div className="w-full min-h-full pb-28 pt-2 px-3 sm:px-5 space-y-4 max-w-2xl mx-auto font-sans select-none animate-in fade-in duration-200">
-      
-      {/* 1. App Native Top Bar (Location, Profile, Atmosphere) */}
-      <div className="flex items-center justify-between gap-2 pt-1 pb-1">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-2xl bg-white p-1 shadow-sm border border-[var(--glass-border)] flex-shrink-0 flex items-center justify-center">
-            <img src={darshanLogo} alt="D360 Logo" className="w-full h-full object-contain" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[var(--accent-primary)] flex-shrink-0" />
-              <span className="text-xs font-black text-[var(--text-primary)] truncate">
-                {isHindi ? 'उत्तर प्रदेश तीर्थ • लाइव' : 'Uttar Pradesh • Live'}
-              </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
-            </div>
-            <p className="text-[10px] text-[var(--text-secondary)] truncate">
-              {currentUser ? `${isHindi ? 'नमस्ते' : 'Namaste'}, ${currentUser.displayName?.split(' ')[0]}` : (isHindi ? 'अतिथि यात्री सत्र' : 'Pilgrim Guest Mode')}
-            </p>
-          </div>
-        </div>
-
-        {/* Top Right Controls */}
-        <div className="flex items-center gap-1.5 flex-shrink-0">
-          {/* Language Switch */}
-          <button
-            onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-            className="px-2 py-1 rounded-xl glass border border-[var(--glass-border)] text-[10px] font-bold text-[var(--text-primary)] active:scale-95 transition cursor-pointer"
-          >
-            {language === 'en' ? 'हिन्दी' : 'EN'}
-          </button>
-
-          {/* Theme Toggle */}
-          <button
-            onClick={toggleTheme}
-            className="p-1.5 rounded-xl glass border border-[var(--glass-border)] text-[var(--text-primary)] active:scale-95 transition cursor-pointer"
-            title={theme === 'morning' ? 'Evening Mode' : 'Morning Mode'}
-          >
-            {theme === 'morning' ? <Sunrise className="w-3.5 h-3.5 text-amber-500" /> : <Moon className="w-3.5 h-3.5 text-indigo-400" />}
-          </button>
-
-          {/* User Profile / Login */}
-          {currentUser ? (
-            <button
-              onClick={() => onOpenAuth('signin')}
-              className="w-8 h-8 rounded-full border-2 border-amber-500 overflow-hidden shadow-xs cursor-pointer active:scale-95 transition"
-            >
-              <img
-                src={currentUser.photoURL || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(currentUser.displayName || 'Yatri')}`}
-                alt="Profile"
-                className="w-full h-full object-cover"
-              />
-            </button>
-          ) : (
-            <button
-              onClick={() => onOpenAuth('signin')}
-              className="px-2.5 py-1 rounded-xl bg-[var(--accent-primary)] text-white text-[11px] font-bold flex items-center gap-1 shadow-xs active:scale-95 transition cursor-pointer"
-            >
-              <LogIn className="w-3 h-3" />
-              <span>{isHindi ? 'लॉग इन' : 'Sign In'}</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Live Panchang & Muhurat Ticker Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full glass border border-[var(--glass-border)] flex-shrink-0">
-          <Sunrise className="w-3 h-3 text-amber-500" />
-          <span>{isHindi ? 'काशी: 28°C सुहावना' : 'Kashi: 28°C Pleasant'}</span>
-        </div>
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full glass border border-[var(--glass-border)] flex-shrink-0">
-          <Flame className="w-3 h-3 text-orange-500" />
-          <span>{isHindi ? 'संध्या आरती: 18:45 IST' : 'Sunset Aarti: 18:45 IST'}</span>
-        </div>
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full glass border border-[var(--glass-border)] flex-shrink-0 text-emerald-600 dark:text-emerald-400 font-bold">
-          <Sparkles className="w-3 h-3" />
-          <span>{isHindi ? 'अमृत काल मुहूर्त' : 'Amrit Kaal Muhurat'}</span>
-        </div>
-      </div>
-
-      {/* Sacred Ambient Sound Mini-Player */}
-      <div className="flex items-center justify-between p-2.5 rounded-2xl glass border border-[var(--glass-border)]">
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={toggleTempleChant}
-            className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
-              isPlayingChant ? 'bg-amber-500 text-white shadow-md animate-pulse' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
-            }`}
-            title={isPlayingChant ? 'Pause Aarti Bell' : 'Play Aarti Bell'}
-          >
-            {isPlayingChant ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
-          <div>
-            <div className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-              <span>{isHindi ? 'पवित्र मंदिर ध्वनि तरंग' : 'Temple Aarti Bell Ambience'}</span>
-              {isPlayingChant && (
-                <span className="flex items-center gap-0.5">
-                  <span className="w-1 h-3 bg-amber-500 animate-bounce rounded-full" />
-                  <span className="w-1 h-2 bg-amber-500 animate-bounce [animation-delay:0.15s] rounded-full" />
-                  <span className="w-1 h-4 bg-amber-500 animate-bounce [animation-delay:0.3s] rounded-full" />
+    <div className="w-full min-h-full bg-[var(--bg-primary)]">
+      <div className="max-w-xl lg:max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-10 lg:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
+          {/* LEFT / MAIN COLUMN: Search, Tools, Photo Stories & Quick Plans */}
+          <div className="lg:col-span-8 space-y-7">
+            {/* Editorial Welcome + Unified Search */}
+            <section className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                  <Compass className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                  <span>
+                    {isHindi
+                      ? `उत्तर प्रदेश · 75 जनपद${firstName ? ` · स्वागत है, ${firstName}` : ''}`
+                      : `Uttar Pradesh · 75 Districts${firstName ? ` · Welcome, ${firstName}` : ''}`}
+                  </span>
+                </div>
+                <span className="text-[11px] font-medium text-[var(--text-secondary)] tabular-nums">
+                  {isHindi ? 'संध्या आरती 18:45 IST' : 'Evening Aarti · 18:45 IST'}
                 </span>
-              )}
-            </div>
-            <p className="text-[10px] text-[var(--text-secondary)]">
-              {isPlayingChant ? (isHindi ? 'प्रशांत ध्यान ध्वनि बज रही है' : 'Peaceful meditative bell active') : (isHindi ? 'टैप करके मंदिर घंटियों की ध्वनि सुनें' : 'Tap to play meditative sacred bells')}
-            </p>
-          </div>
-        </div>
-        <button
-          onClick={() => onNavigateTab('copilot')}
-          className="text-[10px] font-bold text-[var(--accent-primary)] hover:underline cursor-pointer flex-shrink-0"
-        >
-          {isHindi ? 'आरती शेड्यूल' : 'Aarti Times'}
-        </button>
-      </div>
+              </div>
 
-      {/* 2. Instant Search Bar (Native App Style with Mic) */}
-      <form onSubmit={handleSearchSubmit} className="relative">
-        <div className="relative flex items-center rounded-2xl glass border border-[var(--glass-border)] shadow-sm px-3.5 py-2.5 focus-within:border-[var(--accent-primary)] transition">
-          <Search className="w-4 h-4 text-[var(--accent-primary)] flex-shrink-0 mr-2.5" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={isHindi ? 'मंदिर, घाट, ट्रेन, बस या शहर खोजें...' : 'Search temples, ghats, buses, trains...'}
-            className="w-full bg-transparent text-xs sm:text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)]/70 focus:outline-none"
-          />
-          <button
-            type="button"
-            onClick={() => onNavigateTab('chat', 'I want to ask something using voice.')}
-            className="p-1 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-[var(--accent-primary)] cursor-pointer"
-            title="Voice Search"
-          >
-            <Mic className="w-4 h-4" />
-          </button>
-        </div>
-      </form>
+              <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight font-editorial text-[var(--text-primary)] leading-[1.18]">
+                {isHindi ? (
+                  <>
+                    उत्तर प्रदेश की पावन व ऐतिहासिक यात्रा{' '}
+                    <span className="italic font-normal text-[var(--accent-primary)]">
+                      कहाँ से शुरू करें?
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Plan your journey across{' '}
+                    <span className="italic font-normal text-[var(--accent-primary)]">
+                      Uttar Pradesh.
+                    </span>
+                  </>
+                )}
+              </h1>
 
-      {/* 3. Native App 6-Service Action Grid (Touch-First 48px+) */}
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-        
-        {/* Service 1: 360 Map */}
-        <button
-          onClick={() => onNavigateTab('map')}
-          className="editorial-card p-3 rounded-2xl glass border border-[var(--glass-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition group"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-            <MapIcon className="w-5 h-5" />
-          </div>
-          <span className="text-[11px] font-bold text-[var(--text-primary)]">
-            {isHindi ? '360° मैप' : '360° Map'}
-          </span>
-          <span className="text-[9px] text-[var(--text-secondary)] -mt-1">
-            {isHindi ? 'घाट व मंदिर' : 'Sacred Ghats'}
-          </span>
-        </button>
+              {/* Tactile Elevated Search Pill */}
+              <form onSubmit={handleSearchSubmit} className="pt-1">
+                <div className="surface-card rounded-2xl p-1.5 pl-4 flex items-center gap-2 focus-within:border-[var(--accent-primary)]">
+                  <Search className="w-4 h-4 text-[var(--text-secondary)] flex-shrink-0" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={
+                      isHindi
+                        ? 'अयोध्या, काशी, आगरा, ट्रेन या मंदिर खोजें...'
+                        : 'Search destinations, temples, routes or fares...'
+                    }
+                    className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none py-2 min-w-0"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onNavigateTab('chat', 'I want to ask something using voice.')}
+                    className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer"
+                    title={isHindi ? 'बोलकर खोजें' : 'Ask Disha by voice'}
+                    aria-label="Voice Search"
+                  >
+                    <Mic className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-2.5 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-semibold tracking-wide hover:opacity-95 active:scale-[0.98] transition cursor-pointer flex items-center gap-1.5"
+                  >
+                    <span>{isHindi ? 'खोजें' : 'Plan'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </form>
 
-        {/* Service 2: Travel Metasearch */}
-        <button
-          onClick={() => onNavigateTab('compare')}
-          className="editorial-card p-3 rounded-2xl glass border border-[var(--glass-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition group"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-            <Scale className="w-5 h-5" />
-          </div>
-          <span className="text-[11px] font-bold text-[var(--text-primary)]">
-            {isHindi ? 'किराया तुलना' : 'Fare Compare'}
-          </span>
-          <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-bold -mt-1">
-            {isHindi ? 'बस • ट्रेन • कैब' : 'Bus, Train, Cab'}
-          </span>
-        </button>
+              {/* Quick Navigation Dock Strip */}
+              <div className="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1 pt-1">
+                {quickTools.map((tool) => {
+                  const Icon = tool.icon;
+                  return (
+                    <button
+                      key={tool.id}
+                      onClick={tool.action}
+                      className="surface-card flex-shrink-0 lg:flex-1 min-w-[116px] sm:min-w-0 rounded-2xl p-3 text-left flex flex-col justify-between gap-2.5 hover:border-[var(--accent-primary)]/40 active:scale-[0.98] transition cursor-pointer group"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="w-8 h-8 rounded-lg bg-[var(--bg-secondary)] text-[var(--accent-primary)] flex items-center justify-center group-hover:bg-[var(--accent-primary)] group-hover:text-white transition-colors">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-[var(--text-primary)] leading-tight">
+                          {isHindi ? tool.labelHi : tool.labelEn}
+                        </p>
+                        <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
+                          {isHindi ? tool.subHi : tool.subEn}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
-        {/* Service 3: Disha AI Concierge */}
-        <button
-          onClick={() => onNavigateTab('chat')}
-          className="editorial-card p-3 rounded-2xl glass border border-[var(--glass-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition group"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-            <MessageSquare className="w-5 h-5" />
-          </div>
-          <span className="text-[11px] font-bold text-[var(--text-primary)]">
-            {isHindi ? 'दिशा AI' : 'Disha AI'}
-          </span>
-          <span className="text-[9px] text-[var(--text-secondary)] -mt-1">
-            {isHindi ? 'तीर्थ सहचर' : 'Voice Assistant'}
-          </span>
-        </button>
+            {/* Curated Circuits: Native Horizontal Swipe Carousel on Mobile -> Clean Editorial Grid on Desktop */}
+            <section className="space-y-3.5">
+              <div className="flex items-end justify-between border-b border-[var(--glass-border)] pb-2.5">
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                    {isHindi ? 'चयनित परिपथ' : 'Featured Destinations'}
+                  </span>
+                  <h2 className="text-lg sm:text-xl font-semibold font-editorial text-[var(--text-primary)]">
+                    {isHindi ? 'उत्तर प्रदेश के प्रमुख धाम व धरोहर' : 'Iconic & Hidden Uttar Pradesh'}
+                  </h2>
+                </div>
+                <button
+                  onClick={() => onNavigateTab('sites')}
+                  className="text-xs font-semibold text-[var(--accent-primary)] hover:underline flex items-center gap-1 cursor-pointer pb-0.5"
+                >
+                  <span>{isHindi ? 'संपूर्ण एटलस' : 'Full Atlas'}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
 
-        {/* Service 4: Women Safety 1090 */}
-        <button
-          onClick={() => onNavigateTab('safety')}
-          className="editorial-card p-3 rounded-2xl glass border border-red-500/25 flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition group"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform relative">
-            <ShieldAlert className="w-5 h-5" />
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-ping absolute -top-0.5 -right-0.5" />
-          </div>
-          <span className="text-[11px] font-bold text-red-600 dark:text-red-400">
-            {isHindi ? 'सुरक्षा 1090' : 'Safety 1090'}
-          </span>
-          <span className="text-[9px] text-[var(--text-secondary)] -mt-1">
-            {isHindi ? 'वॉयस एसओएस' : 'Voice Beacon'}
-          </span>
-        </button>
+              <div className="flex lg:grid lg:grid-cols-3 gap-3.5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 pb-1">
+                {curatedDestinations.map((dest) => (
+                  <div
+                    key={dest.id}
+                    onClick={() => {
+                      if (onFocusMapLocation) {
+                        onFocusMapLocation(dest.coordinates);
+                      } else {
+                        onNavigateTab('map');
+                      }
+                    }}
+                    className="snap-start flex-shrink-0 w-[74vw] sm:w-[46vw] lg:w-auto surface-card rounded-2xl overflow-hidden cursor-pointer group active:scale-[0.99] transition flex flex-col"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden">
+                      <img
+                        src={dest.image}
+                        alt={dest.nameEn}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                      <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-sm text-[10px] font-medium tracking-wide text-white border border-white/15">
+                        {dest.category}
+                      </span>
+                      <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
+                        <p className="text-[11px] text-white/80 font-medium truncate">
+                          {isHindi ? dest.districtHi : dest.districtEn}
+                        </p>
+                        <h3 className="text-base font-semibold font-editorial leading-snug truncate">
+                          {isHindi ? dest.nameHi : dest.nameEn}
+                        </h3>
+                      </div>
+                    </div>
 
-        {/* Service 5: Trip Copilot Timeline */}
-        <button
-          onClick={() => onNavigateTab('copilot')}
-          className="editorial-card p-3 rounded-2xl glass border border-[var(--glass-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition group"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-            <Route className="w-5 h-5" />
-          </div>
-          <span className="text-[11px] font-bold text-[var(--text-primary)]">
-            {isHindi ? 'कोपायलट' : 'Trip Plan'}
-          </span>
-          <span className="text-[9px] text-[var(--text-secondary)] -mt-1">
-            {isHindi ? 'स्टेशन वापसी' : 'Timeline Guard'}
-          </span>
-        </button>
+                    <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                      <span className="text-[var(--text-secondary)] truncate flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-[var(--accent-primary)] flex-shrink-0" />
+                        <span className="truncate">{isHindi ? dest.subtitleHi : dest.subtitleEn}</span>
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
 
-        {/* Service 6: Live Aarti & News */}
-        <button
-          onClick={() => onNavigateTab('home', 'news')}
-          className="editorial-card p-3 rounded-2xl glass border border-[var(--glass-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition group"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-            <Flame className="w-5 h-5" />
-          </div>
-          <span className="text-[11px] font-bold text-[var(--text-primary)]">
-            {isHindi ? 'लाइव आरती' : 'Live Aarti'}
-          </span>
-          <span className="text-[9px] text-[var(--text-secondary)] -mt-1">
-            {isHindi ? 'भीड़ टेलीमेट्री' : 'Ghat Timings'}
-          </span>
-        </button>
-      </div>
+            {/* One-Tap Station Return Itineraries (Editorial Row Architecture) */}
+            <section className="space-y-3">
+              <div className="flex items-end justify-between border-b border-[var(--glass-border)] pb-2.5">
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                    {isHindi ? 'समयबद्ध योजना' : 'Express Routes'}
+                  </span>
+                  <h2 className="text-lg sm:text-xl font-semibold font-editorial text-[var(--text-primary)]">
+                    {isHindi ? 'रेलवे स्टेशन से वापसी टाइमलाइन' : 'Time-Guarded Station Itineraries'}
+                  </h2>
+                </div>
+                <button
+                  onClick={() => onNavigateTab('chat')}
+                  className="text-xs font-semibold text-[var(--accent-primary)] hover:underline flex items-center gap-1 cursor-pointer pb-0.5"
+                >
+                  <span>{isHindi ? 'कस्टम बनाएं' : 'Custom Plan'}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
 
-      {/* 4. Live Sacred Telemetry Card (Like Airline Boarding Pass / Live Activity) */}
-      <div 
-        onClick={() => onNavigateTab('map')}
-        className="p-4 rounded-2xl bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-lg shadow-orange-600/20 cursor-pointer active:scale-[0.99] transition relative overflow-hidden"
-      >
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">
-            <Flame className="w-3 h-3 text-amber-200 animate-bounce" />
-            <span>{isHindi ? 'लाइव आरती अलर्ट' : 'Live Aarti Broadcast'}</span>
+              <div className="surface-card rounded-2xl divide-y divide-[var(--glass-border)] overflow-hidden">
+                {expressItineraries.map((item) => (
+                  <button
+                    key={item.num}
+                    onClick={() => onNavigateTab('chat', item.prompt)}
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[var(--bg-secondary)]/70 transition-colors cursor-pointer group"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span className="text-xs font-semibold tabular-nums text-[var(--text-muted)] w-5 flex-shrink-0">
+                        {item.num}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-sm font-semibold text-[var(--text-primary)] truncate group-hover:text-[var(--accent-primary)] transition-colors">
+                            {isHindi ? item.titleHi : item.titleEn}
+                          </h3>
+                          <span className="px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[10px] font-semibold tabular-nums text-[var(--text-secondary)] flex-shrink-0">
+                            {item.duration}
+                          </span>
+                        </div>
+                        <p className="text-xs text-[var(--text-secondary)] truncate mt-0.5">
+                          {isHindi ? item.subHi : item.subEn}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                  </button>
+                ))}
+              </div>
+            </section>
           </div>
-          <span className="text-[11px] font-mono text-amber-100 font-bold">
-            18:45 IST
-          </span>
-        </div>
 
-        <div className="flex items-end justify-between">
-          <div>
-            <h3 className="text-base sm:text-lg font-black font-display leading-tight">
-              {isHindi ? 'दशाश्वमेध घाट • गंगा महा आरती' : 'Dashashwamedh Ghat • Ganga Aarti'}
-            </h3>
-            <p className="text-xs text-amber-100 mt-0.5">
-              {isHindi ? 'कतार प्रतीक्षा: 15 मिनट • नाव बुकिंग उपलब्ध' : 'Queue wait: 15 mins • Boat rides available'}
-            </p>
-          </div>
-          <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-            <ArrowRight className="w-4 h-4 text-white" />
-          </div>
-        </div>
-      </div>
-
-      {/* 5. Instant Travel Compare Strip (Bus vs Train vs Cab) */}
-      <div className="p-4 rounded-2xl glass border border-[var(--glass-border)] shadow-xs space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <Scale className="w-4 h-4 text-orange-500" />
-            <span className="text-xs font-black uppercase tracking-wider text-[var(--text-primary)]">
-              {isHindi ? 'तुरंत किराया तुलना' : 'Compare Fares'}
-            </span>
-          </div>
-          <button 
-            onClick={() => onNavigateTab('compare')}
-            className="text-[11px] font-bold text-[var(--accent-primary)] hover:underline flex items-center gap-0.5 cursor-pointer"
-          >
-            <span>{isHindi ? 'विस्तार से देखें' : 'View All'}</span>
-            <ChevronRight className="w-3 h-3" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--glass-border)]">
-            <span className="text-[10px] text-[var(--text-secondary)] block">{isHindi ? 'कहाँ से' : 'From'}</span>
-            <span className="font-bold text-[var(--text-primary)]">Kanpur Central</span>
-          </div>
-          <div className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--glass-border)]">
-            <span className="text-[10px] text-[var(--text-secondary)] block">{isHindi ? 'कहाँ तक' : 'To'}</span>
-            <span className="font-bold text-[var(--text-primary)]">Varanasi Cantt</span>
-          </div>
-        </div>
-
-        {/* Live Provider Price Pills */}
-        <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-          <div 
-            onClick={() => onNavigateTab('compare', 'bus')}
-            className="p-2 rounded-xl bg-orange-500/10 border border-orange-500/20 cursor-pointer active:scale-95 transition"
-          >
-            <span className="text-[10px] text-orange-700 dark:text-orange-300 font-bold block">UPSRTC Bus</span>
-            <span className="text-xs font-black text-[var(--text-primary)]">₹450</span>
-          </div>
-          <div 
-            onClick={() => onNavigateTab('compare', 'train')}
-            className="p-2 rounded-xl bg-blue-500/10 border border-blue-500/20 cursor-pointer active:scale-95 transition"
-          >
-            <span className="text-[10px] text-blue-700 dark:text-blue-300 font-bold block">IRCTC Train</span>
-            <span className="text-xs font-black text-[var(--text-primary)]">₹620</span>
-          </div>
-          <div 
-            onClick={() => onNavigateTab('compare', 'cab')}
-            className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 cursor-pointer active:scale-95 transition"
-          >
-            <span className="text-[10px] text-emerald-700 dark:text-emerald-300 font-bold block">Direct Cab</span>
-            <span className="text-xs font-black text-[var(--text-primary)]">₹1,850</span>
-          </div>
-        </div>
-      </div>
-
-      {/* 6. Popular Destinations Swipe Carousel */}
-      <div className="space-y-2.5 pt-1">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-black uppercase tracking-wider text-[var(--text-primary)]">
-            {isHindi ? 'लोकप्रिय तीर्थ स्थल' : 'Popular Destinations'}
-          </span>
-          <button 
-            onClick={() => onNavigateTab('map')}
-            className="text-[11px] font-bold text-[var(--accent-primary)] hover:underline flex items-center gap-0.5 cursor-pointer"
-          >
-            <span>{isHindi ? 'सभी 75 जिले' : 'View All'}</span>
-            <ChevronRight className="w-3 h-3" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2.5">
-          {popularDestinations.map((dest) => (
+          {/* RIGHT / SECONDARY COLUMN: Live Ganga Aarti Board, Boarding-Pass Fare Snapshot & 1090 Shield */}
+          <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-6">
+            {/* Live Sacred Aarti & Temple Flow Board */}
             <div
-              key={dest.id}
-              onClick={() => {
-                if (onFocusMapLocation && dest.coordinates) {
-                  onFocusMapLocation(dest.coordinates);
-                } else {
-                  onNavigateTab('map');
-                }
-              }}
-              className="editorial-card rounded-2xl overflow-hidden glass border border-[var(--glass-border)] cursor-pointer group active:scale-98 transition flex flex-col justify-between"
+              onClick={() => onNavigateTab('home', 'news')}
+              className="rounded-2xl overflow-hidden border border-[var(--glass-border)] bg-[var(--card-bg)] shadow-sm cursor-pointer group"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
-                <img src={dest.image} alt={dest.nameEn} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <span className={`absolute top-2 left-2 px-2 py-0.5 rounded-md text-[9px] font-bold ${dest.badgeColor} backdrop-blur-md`}>
-                  {dest.tag}
-                </span>
-                <div className="absolute bottom-2 left-2 right-2 text-white">
-                  <h4 className="font-bold text-xs truncate font-display">
-                    {isHindi ? dest.nameHi : dest.nameEn}
-                  </h4>
-                  <p className="text-[10px] text-amber-200 truncate">
-                    {dest.crowdEn}
+              <div className="bg-[var(--accent-primary)] text-white p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] font-semibold text-white/85">
+                  <span className="flex items-center gap-1.5">
+                    <Flame className="w-3.5 h-3.5" />
+                    <span>{isHindi ? 'दैनिक संध्या महाआरती' : 'Live Ghat Schedule'}</span>
+                  </span>
+                  <span className="tabular-nums flex items-center gap-1">
+                    <Clock className="w-3 h-3" />
+                    18:45 IST
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold font-editorial leading-snug">
+                    {isHindi
+                      ? 'दशाश्वमेध घाट एवं सरयू नया घाट'
+                      : 'Dashashwamedh & Saryu Aarti'}
+                  </h3>
+                  <p className="text-xs text-white/85 mt-1">
+                    {isHindi
+                      ? 'कतार प्रतीक्षा ~15 मिनट · सुगम दर्शन उपलब्ध'
+                      : 'Queue wait ~15 mins · Boat rides operational'}
                   </p>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
 
-      {/* 7. Quick 1-Click Itinerary Curations (Station Return) */}
-      <div className="p-4 rounded-2xl glass border border-[var(--glass-border)] space-y-2.5">
-        <div className="flex items-center gap-1.5">
-          <Zap className="w-4 h-4 text-[var(--accent-primary)]" />
-          <span className="text-xs font-black uppercase tracking-wider text-[var(--text-primary)]">
-            {isHindi ? '1-क्लिक स्टेशन वापसी प्लान' : '1-Click Station Itineraries'}
-          </span>
-        </div>
-
-        <div className="space-y-2">
-          <div
-            onClick={() => onNavigateTab('chat', 'I have 3 hours in Varanasi near Cantt railway station and need to return in 3 hours. Plan an itinerary covering Kashi Vishwanath, ghats, and street food.')}
-            className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--glass-border)] flex items-center justify-between cursor-pointer hover:border-[var(--accent-primary)] active:scale-98 transition"
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-lg">⚡</span>
-              <div>
-                <h5 className="font-bold text-xs text-[var(--text-primary)]">
-                  {isHindi ? '3-घंटे काशी एक्सप्रेस' : '3-Hour Kashi Express'}
-                </h5>
-                <p className="text-[10px] text-[var(--text-secondary)]">
-                  {isHindi ? 'कैंट स्टेशन वापसी गारंटी' : 'Station return deadline guard'}
-                </p>
+              <div className="px-4 py-3 flex items-center justify-between bg-[var(--card-bg)] text-xs">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleTempleChant();
+                  }}
+                  className="inline-flex items-center gap-2 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary)] cursor-pointer"
+                >
+                  {isPlayingChant ? (
+                    <VolumeX className="w-4 h-4 text-[var(--accent-primary)]" />
+                  ) : (
+                    <Volume2 className="w-4 h-4 text-[var(--accent-primary)]" />
+                  )}
+                  <span>
+                    {isPlayingChant
+                      ? isHindi
+                        ? 'मंदिर घंटा ध्वनि रोकें'
+                        : 'Stop Temple Bell'
+                      : isHindi
+                      ? 'प्रशांत मंदिर घंटा सुनें'
+                      : 'Play Temple Bell Ambience'}
+                  </span>
+                </button>
+                <span className="text-[11px] font-semibold text-[var(--accent-primary)] flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+                  {isHindi ? 'अपडेट' : 'Dispatches'}
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </div>
-            <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-          </div>
 
-          <div
-            onClick={() => onNavigateTab('chat', 'I have 4 hours in Ayodhya. Plan a time-based route for Ram Mandir, Hanumangarhi, and Saryu Aarti.')}
-            className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--glass-border)] flex items-center justify-between cursor-pointer hover:border-[var(--accent-primary)] active:scale-98 transition"
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-lg">🛕</span>
-              <div>
-                <h5 className="font-bold text-xs text-[var(--text-primary)]">
-                  {isHindi ? '4-घंटे अयोध्या दर्शन' : '4-Hour Ayodhya Circuit'}
-                </h5>
-                <p className="text-[10px] text-[var(--text-secondary)]">
-                  {isHindi ? 'राम मंदिर, हनुमानगढ़ी व सरयू' : 'Ram Mandir, Hanumangarhi & Saryu'}
-                </p>
+            {/* Boarding-Pass Style Multimodal Fare Widget */}
+            <div className="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                    {isHindi ? 'यूपी किराया तुलना' : 'Fare Metasearch'}
+                  </span>
+                  <h3 className="text-base font-semibold text-[var(--text-primary)] mt-0.5">
+                    Kanpur → Varanasi
+                  </h3>
+                </div>
+                <button
+                  onClick={() => onNavigateTab('compare')}
+                  className="text-xs font-semibold text-[var(--accent-primary)] hover:underline flex items-center gap-0.5 cursor-pointer"
+                >
+                  <span>{isHindi ? 'सभी रूट' : 'Compare'}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 divide-x divide-[var(--glass-border)] border border-[var(--glass-border)] rounded-xl bg-[var(--bg-secondary)]/55">
+                <button
+                  onClick={() => onNavigateTab('compare', 'bus')}
+                  className="p-2.5 text-center hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer rounded-l-xl"
+                >
+                  <Bus className="w-3.5 h-3.5 mx-auto text-[var(--text-secondary)] mb-1" />
+                  <span className="text-[10px] text-[var(--text-secondary)] block">UPSRTC</span>
+                  <span className="text-sm font-bold tabular-nums text-[var(--text-primary)]">
+                    ₹450
+                  </span>
+                </button>
+                <button
+                  onClick={() => onNavigateTab('compare', 'train')}
+                  className="p-2.5 text-center hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer"
+                >
+                  <Train className="w-3.5 h-3.5 mx-auto text-[var(--text-secondary)] mb-1" />
+                  <span className="text-[10px] text-[var(--text-secondary)] block">IRCTC</span>
+                  <span className="text-sm font-bold tabular-nums text-[var(--text-primary)]">
+                    ₹620
+                  </span>
+                </button>
+                <button
+                  onClick={() => onNavigateTab('compare', 'cab')}
+                  className="p-2.5 text-center hover:bg-[var(--bg-secondary)] transition-colors cursor-pointer rounded-r-xl"
+                >
+                  <Car className="w-3.5 h-3.5 mx-auto text-[var(--text-secondary)] mb-1" />
+                  <span className="text-[10px] text-[var(--text-secondary)] block">Direct Cab</span>
+                  <span className="text-sm font-bold tabular-nums text-[var(--text-primary)]">
+                    ₹1,850
+                  </span>
+                </button>
+              </div>
+
+              <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                {isHindi
+                  ? 'वंदे भारत, जनरथ एसी बसें, इंटरसिटी कैब व धर्मशाला किराये की सीधी तुलना।'
+                  : 'Compare UPSRTC Janrath buses, Vande Bharat trains, cabs & stays with transparent breakdown.'}
+              </p>
+            </div>
+
+            {/* Restrained Women Safety 1090 Console Shortcut */}
+            <div
+              onClick={() => onNavigateTab('safety')}
+              className="surface-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-rose-700 cursor-pointer group hover:border-rose-700/60 transition"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-rose-700 dark:text-rose-400">
+                    <ShieldAlert className="w-3.5 h-3.5" />
+                    <span>{isHindi ? 'मिशन शक्ति 1090' : 'Mission Shakti 1090'}</span>
+                  </div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    {isHindi
+                      ? '24x7 महिला सुरक्षा व लाइव ट्रैकिंग'
+                      : '24x7 Women Safety & Pink Booths'}
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {isHindi
+                      ? 'वॉयस एसओएस, 5-अंक लाइव जीपीएस शेयरिंग और यूपी पुलिस 1090।'
+                      : '5-digit encrypted GPS beacon, voice keyword SOS & Pink Booth directory.'}
+                  </p>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-rose-700 flex-shrink-0 mt-0.5" />
               </div>
             </div>
-            <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+
+            {/* Disha AI Concierge Card */}
+            <button
+              onClick={() => onNavigateTab('chat')}
+              className="w-full surface-card rounded-2xl p-4 flex items-center justify-between gap-3 text-left hover:border-[var(--accent-primary)] transition cursor-pointer group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[var(--bg-secondary)] text-[var(--accent-primary)] flex items-center justify-center flex-shrink-0 group-hover:bg-[var(--accent-primary)] group-hover:text-white transition-colors">
+                  <MessageSquare className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold text-[var(--text-primary)]">
+                    {isHindi ? 'दिशा AI यात्रा मार्गदर्शक' : 'Ask Disha AI Concierge'}
+                  </h4>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    {isHindi
+                      ? 'हिन्दी व अंग्रेज़ी वॉयस संवाद उपलब्ध'
+                      : 'Hindi & English voice planning assistant'}
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-all" />
+            </button>
           </div>
         </div>
       </div>
-
     </div>
   );
 };

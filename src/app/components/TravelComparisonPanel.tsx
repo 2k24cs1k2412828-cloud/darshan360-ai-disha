@@ -203,82 +203,48 @@ export function TravelComparisonPanel({
   return (
     <div className="w-full h-full flex flex-col overflow-y-auto bg-[var(--bg-primary)] text-[var(--text-primary)]">
       {/* Top Engine Banner */}
-      <div className="p-4 sm:p-6 border-b border-[var(--glass-border)] bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 sm:p-6 border-b border-[var(--glass-border)] bg-[var(--card-bg)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)] mb-1">
-            <Scale className="w-4 h-4 text-orange-600" />
-            <span>EduFutura Travel Metasearch • D360 Engine</span>
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono">
-              Deterministic Aggregation
-            </span>
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)] mb-1">
+            <Scale className="w-3.5 h-3.5" />
+            <span>Darshan 360° • Uttar Pradesh Fare Metasearch</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)]">
-            {language === 'hi' ? 'स्मार्ट यात्रा मूल्य तुलना एवं बुकिंग' : 'Smart Travel Price Comparison & Aggregation'}
+          <h1 className="text-xl sm:text-2xl font-semibold font-editorial tracking-tight text-[var(--text-primary)]">
+            {language === 'hi' ? 'स्मार्ट यात्रा मूल्य तुलना एवं बुकिंग' : 'Compare Bus, Train, Cab & Stay Fares'}
           </h1>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">
             {language === 'hi' 
-              ? 'बस, ट्रेन, कैब, होटल और उड़ानों के सत्यापित किराए, समय और नीतियों की वास्तविक तुलना।'
-              : 'Compare transparent prices, timings, ratings, and policies across authorized Indian travel providers.'}
+              ? 'UPSRTC बसें, ट्रेन, कैब और होटल के सत्यापित किराए व समय की सीधी तुलना।'
+              : 'Compare verified schedules, prices, and policies across authorized UP & national operators.'}
           </p>
         </div>
 
         {/* Multi-Service Mode Switcher */}
-        <div className="flex items-center gap-1.5 p-1 rounded-2xl glass border border-[var(--glass-border)] overflow-x-auto">
-          <button
-            onClick={() => setActiveService('bus')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activeService === 'bus'
-                ? 'bg-orange-600 text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <Bus className="w-3.5 h-3.5" />
-            <span>{language === 'hi' ? 'बस' : 'Bus'}</span>
-          </button>
-          <button
-            onClick={() => setActiveService('train')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activeService === 'train'
-                ? 'bg-orange-600 text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <Train className="w-3.5 h-3.5" />
-            <span>{language === 'hi' ? 'ट्रेन' : 'Train'}</span>
-          </button>
-          <button
-            onClick={() => setActiveService('cab')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activeService === 'cab'
-                ? 'bg-orange-600 text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <Car className="w-3.5 h-3.5" />
-            <span>{language === 'hi' ? 'कैब / टैक्सी' : 'Cab'}</span>
-          </button>
-          <button
-            onClick={() => setActiveService('hotel')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activeService === 'hotel'
-                ? 'bg-orange-600 text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <Hotel className="w-3.5 h-3.5" />
-            <span>{language === 'hi' ? 'होटल' : 'Hotel'}</span>
-          </button>
-          <button
-            onClick={() => setActiveService('flight')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activeService === 'flight'
-                ? 'bg-orange-600 text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <Plane className="w-3.5 h-3.5" />
-            <span>{language === 'hi' ? 'फ्लाइट' : 'Flight'}</span>
-          </button>
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-secondary)]/70 border border-[var(--glass-border)] overflow-x-auto no-scrollbar">
+          {[
+            { id: 'bus' as const, icon: Bus, en: 'Bus', hi: 'बस' },
+            { id: 'train' as const, icon: Train, en: 'Train', hi: 'ट्रेन' },
+            { id: 'cab' as const, icon: Car, en: 'Cab', hi: 'कैब / टैक्सी' },
+            { id: 'hotel' as const, icon: Hotel, en: 'Hotel', hi: 'होटल' },
+            { id: 'flight' as const, icon: Plane, en: 'Flight', hi: 'फ्लाइट' }
+          ].map((svc) => {
+            const Icon = svc.icon;
+            const active = activeService === svc.id;
+            return (
+              <button
+                key={svc.id}
+                onClick={() => setActiveService(svc.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
+                  active
+                    ? 'bg-[var(--card-bg)] text-[var(--text-primary)] shadow-xs border border-[var(--glass-border)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-[var(--accent-primary)]' : ''}`} />
+                <span>{language === 'hi' ? svc.hi : svc.en}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

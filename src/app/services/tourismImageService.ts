@@ -114,50 +114,20 @@ const AUTHENTIC_TOURISM_IMAGES: Record<string, string> = {
   'prakash_kulfi_aminabad': 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
   'agra_petha_mandi': 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80',
 
-  // ===== MADHYA PRADESH — DARSHAN 360 LOCAL PHOTOS =====
-  // Chambal Heritage Corridor
-  'bateshwar_morena': '/images/places/bateshwar.jpg',
-  'bateshwar_morena_mp': '/images/places/bateshwar.jpg',
-  'bateshwar': '/images/places/bateshwar.jpg',
-  'mitawali_chausath_yogini': '/images/places/mitawali.jpg',
-  'mitawali': '/images/places/mitawali.jpg',
-  'chausath_yogini': '/images/places/mitawali.jpg',
-  'garhi_padhavali': '/images/places/padhavali.jpg',
-  'padhavali': '/images/places/padhavali.jpg',
-  'kakanmath_temple': '/images/places/kakanmath.jpg',
-  'kakanmath_suhania': '/images/places/kakanmath.jpg',
-  'kakanmath': '/images/places/kakanmath.jpg',
-  // Gwalior Citadel
-  'gwalior_fort_complex': '/images/places/gwalior_fort.jpg',
-  'gwalior_fort_mp': '/images/places/gwalior_fort.jpg',
-  'gwalior_fort': '/images/places/gwalior_fort.jpg',
-  'gwalior': '/images/places/gwalior_fort.jpg',
-  'sas_bahu_temple_gwalior': '/images/places/sas_bahu.jpg',
-  'sas_bahu': '/images/places/sas_bahu.jpg',
-  'teli_ka_mandir_gwalior': '/images/places/gwalior_fort.jpg',
-  'jai_vilas_palace_gwalior': '/images/places/gwalior_fort.jpg',
-  'tansen_tomb_gwalior': '/images/places/gwalior_fort.jpg',
-  // Bundelkhand (Orchha & Datia)
-  'orchha_fort_complex': '/images/places/orchha_palace.jpg',
-  'orchha_palace_complex': '/images/places/orchha_palace.jpg',
-  'orchha': '/images/places/orchha_palace.jpg',
-  'ram_raja_temple_orchha': '/images/places/orchha_palace.jpg',
-  'chaturbhuj_temple_orchha': '/images/places/orchha_palace.jpg',
-  'betwa_chhatris_orchha': '/images/places/orchha_palace.jpg',
-  'datia_palace': '/images/places/orchha_palace.jpg',
-  'datia_bir_singh_palace': '/images/places/orchha_palace.jpg',
-  // Malwa (Chanderi)
-  'koshak_mahal_chanderi': '/images/places/koshak_mahal.jpg',
-  'koshak_mahal': '/images/places/koshak_mahal.jpg',
-  'chanderi_fort_kirti_durg': '/images/places/chanderi_fort.jpg',
-  'chanderi': '/images/places/chanderi_fort.jpg',
-  // Khajuraho
-  'khajuraho_western_temples': '/images/places/khajuraho.jpg',
-  'khajuraho': '/images/places/khajuraho.jpg',
-  // Sanchi & Central MP
-  'sanchi_great_stupa': '/images/places/sanchi.jpg',
-  'sanchi': '/images/places/sanchi.jpg',
-  'bhimbetka_caves': '/images/places/bateshwar.jpg'
+  // ===== UTTAR PRADESH HERITAGE & SUPPLEMENTARY LANDMARKS =====
+  'itimad_ud_daulah_agra': 'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80',
+  'mehtab_bagh_agra': 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80',
+  'fatehpur_sikri_unesco': 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&q=80',
+  'chota_imambara_lucknow': 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&q=80',
+  'rumi_darwaza_lucknow': 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80',
+  'atala_masjid_jaunpur': 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&q=80',
+  'raza_library_rampur': 'https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80',
+  'anand_bhawan_prayagraj': 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80',
+  'kalinjar_fort_banda': 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&q=80',
+  'devgarh_dashavatara': 'https://images.unsplash.com/photo-1545231027-637d2f6210f8?w=800&q=80',
+  'naimisharanya_sitapur': 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&q=80',
+  'devipatan_shaktipeeth_balrampur': 'https://images.unsplash.com/photo-1545231027-637d2f6210f8?w=800&q=80',
+  'shukratirth_muzaffarnagar': 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&q=80'
 };
 
 // In-memory runtime cache

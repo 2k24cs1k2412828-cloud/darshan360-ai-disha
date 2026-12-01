@@ -144,16 +144,28 @@ export interface ParsedTripConstraints {
 export function parseNaturalLanguageTripQuery(query: string): ParsedTripConstraints {
   const q = query.toLowerCase();
 
-  // 1. Detect city
+  // 1. Detect UP city
   let city = 'Varanasi';
-  if (q.includes('ayodhya') || q.includes('ram mandir')) city = 'Ayodhya';
-  else if (q.includes('lucknow') || q.includes('awadh')) city = 'Lucknow';
-  else if (q.includes('mathura') || q.includes('vrindavan') || q.includes('braj')) city = 'Mathura';
-  else if (q.includes('agra') || q.includes('taj')) city = 'Agra';
+  if (q.includes('ayodhya') || q.includes('ram mandir') || q.includes('saryu')) city = 'Ayodhya';
+  else if (q.includes('lucknow') || q.includes('awadh') || q.includes('imambara') || q.includes('rumi')) city = 'Lucknow';
+  else if (q.includes('mathura') || q.includes('vrindavan') || q.includes('braj') || q.includes('barsana') || q.includes('govardhan')) city = 'Mathura';
+  else if (q.includes('agra') || q.includes('taj') || q.includes('fatehpur sikri') || q.includes('bateshwar')) city = 'Agra';
   else if (q.includes('prayagraj') || q.includes('allahabad') || q.includes('sangam')) city = 'Prayagraj';
   else if (q.includes('kanpur') || q.includes('bithoor')) city = 'Kanpur';
-  else if (q.includes('jhansi')) city = 'Jhansi';
-  else if (q.includes('chitrakoot')) city = 'Chitrakoot';
+  else if (q.includes('jhansi') || q.includes('bundelkhand')) city = 'Jhansi';
+  else if (q.includes('chitrakoot') || q.includes('kamadgiri')) city = 'Chitrakoot';
+  else if (q.includes('sarnath')) city = 'Sarnath';
+  else if (q.includes('kushinagar')) city = 'Kushinagar';
+  else if (q.includes('gorakhpur') || q.includes('gorakhnath')) city = 'Gorakhpur';
+  else if (q.includes('mirzapur') || q.includes('vindhyachal') || q.includes('chunar')) city = 'Mirzapur';
+  else if (q.includes('sitapur') || q.includes('naimisharanya')) city = 'Sitapur';
+  else if (q.includes('banda') || q.includes('kalinjar')) city = 'Banda';
+  else if (q.includes('lalitpur') || q.includes('deogarh') || q.includes('devgarh')) city = 'Lalitpur';
+  else if (q.includes('shravasti')) city = 'Shravasti';
+  else if (q.includes('jaunpur') || q.includes('atala')) city = 'Jaunpur';
+  else if (q.includes('rampur') || q.includes('raza library')) city = 'Rampur';
+  else if (q.includes('sonbhadra') || q.includes('vijaygarh')) city = 'Sonbhadra';
+  else if (q.includes('dudhwa') || q.includes('lakhimpur')) city = 'Lakhimpur Kheri';
 
   // 2. Detect multi-day
   const isMultiDay = /\b(2 days|3 days|two days|three days|weekend trip|multi-day|दिन)\b/i.test(q);

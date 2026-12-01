@@ -1,7 +1,7 @@
 // Itinerary Generation Service
 // Creates personalized 1/2/3 day itineraries based on user preferences
 
-import { loadBanaarasDatabase, getAllPlaces, getPlaceById, getCostEstimate, getItineraryByDuration } from './madhyaPradeshService';
+import { getAllUPPlaces } from './uttarPradeshService';
 
 export type ItineraryDuration = 1 | 2 | 3;
 export type PreferenceType = 'boat' | 'café' | 'spiritual' | 'budget' | 'luxury' | 'photography' | 'adventure' | 'cultural';
@@ -71,7 +71,7 @@ export async function generateItinerary(
   budgetLevel: 'budget' | 'moderate' | 'luxury' = 'moderate'
 ): Promise<GeneratedItinerary> {
   try {
-    await loadBanaarasDatabase();
+    getAllUPPlaces();
     
     const schedule: { [key: string]: ItineraryItem[] } = {};
     const selectedPlaces: string[] = [];

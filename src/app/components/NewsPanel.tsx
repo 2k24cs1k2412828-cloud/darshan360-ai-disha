@@ -214,9 +214,9 @@ export function NewsPanel({ theme, language, onAskAI }: NewsPanelProps) {
         <div>
           {/* Live Status Indicators */}
           <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
-              <span>{language === 'hi' ? 'लाइव ग्राउंड टेलीमेट्री सक्रिय' : 'LIVE GROUND TELEMETRY ACTIVE'}</span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-[0.12em] bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
+              <span>{language === 'hi' ? 'लाइव ग्राउंड टेलीमेट्री' : 'LIVE GROUND TELEMETRY'}</span>
             </span>
 
             <span className="text-[11px] font-mono font-semibold text-[var(--accent-primary)] bg-[var(--accent-primary)]/10 px-2.5 py-1 rounded-full border border-[var(--accent-primary)]/25 flex items-center gap-1.5">
@@ -230,13 +230,13 @@ export function NewsPanel({ theme, language, onAskAI }: NewsPanelProps) {
           </div>
 
           <h2 className="text-2xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)] font-editorial flex items-center gap-3">
-            <span>{language === 'hi' ? 'तीर्थ एवं हेरिटेज यात्रा बुलेटिन व लाइव टेलीमेट्री' : 'Sacred Heritage Live Travel Dispatches'}</span>
+            <span>{language === 'hi' ? 'उत्तर प्रदेश लाइव यात्रा बुलेटिन व टेलीमेट्री' : 'Uttar Pradesh Live Travel & Temple Dispatches'}</span>
           </h2>
 
           <p className="text-xs md:text-sm text-[var(--text-secondary)] mt-1.5 max-w-3xl leading-relaxed">
             {language === 'hi'
-              ? '25 से अधिक जनपदों व तीर्थों (उत्तर प्रदेश एवं मध्य प्रदेश परिपथ) की वास्तविक समय कतार स्थिति, दर्शन परामर्श, आरती समय और सत्यापित प्रशासनिक समाचार।'
-              : 'Real-time queue wait times, time-of-day devotee footfall, official advisories, and live transit reports across 25+ districts & heritage circuits.'}
+              ? 'उत्तर प्रदेश के 25 से अधिक प्रमुख जनपदों एवं पावन परिपथों की वास्तविक समय कतार स्थिति, दर्शन परामर्श, आरती समय और सत्यापित प्रशासनिक समाचार।'
+              : 'Real-time queue wait times, devotee footfall, official temple advisories, and live transit reports across 25+ districts & heritage circuits of Uttar Pradesh.'}
           </p>
         </div>
 
@@ -283,7 +283,7 @@ export function NewsPanel({ theme, language, onAskAI }: NewsPanelProps) {
       {/* Dynamic Urgent Travel Advisory Ticker */}
       <div className="editorial-card rounded-xl p-3 md:p-3.5 border-l-4 border-l-[var(--accent-primary)] flex items-center gap-3 overflow-hidden shadow-sm">
         <span className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[var(--accent-primary)] text-white flex items-center gap-1.5 flex-shrink-0">
-          <Radio className="w-3.5 h-3.5 animate-pulse" />
+          <Radio className="w-3.5 h-3.5" />
           {language === 'hi' ? 'लाइव एडवाइजरी' : 'Live Advisory'}
         </span>
         <div className="overflow-hidden whitespace-nowrap w-full">
@@ -844,8 +844,8 @@ export function NewsPanel({ theme, language, onAskAI }: NewsPanelProps) {
             </span>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
               {language === 'hi'
-                ? 'यह बुलेटिन मध्य प्रदेश पर्यटन (MP Tourism), भारतीय पुरातत्व सर्वेक्षण (ASI) एवं जिला प्रशासन द्वारा सत्यापित डेटा पर आधारित है। सप्ताहांत व त्योहारों पर समय सारणी में परिवर्तन संभव है।'
-                : 'All telemetry is aggregated from Madhya Pradesh Tourism, ASI, District Administration, and Shrine Boards. Travelers are advised to check peak time forecasts before departure.'}
+                ? 'यह बुलेटिन उत्तर प्रदेश पर्यटन (UP Tourism), भारतीय पुरातत्व सर्वेक्षण (ASI) एवं जिला प्रशासन द्वारा सत्यापित डेटा पर आधारित है। सप्ताहांत व त्योहारों पर समय सारणी में परिवर्तन संभव है।'
+                : 'All telemetry is aggregated from Uttar Pradesh Tourism, ASI, UP District Administration, and Shrine Boards. Travelers are advised to check peak time forecasts before departure.'}
             </p>
           </div>
         </div>

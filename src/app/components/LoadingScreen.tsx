@@ -7,78 +7,34 @@ export function LoadingScreen() {
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
-      className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#FAF8F5] dark:bg-stone-950"
+      transition={{ duration: 0.3 }}
+      className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#F7F4EE] dark:bg-[#0D1017]"
     >
-      <div className="text-center">
-        <motion.div
-          animate={{
-            scale: [1, 1.08, 1],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 rounded-2xl bg-white/90 p-2 shadow-2xl flex items-center justify-center overflow-hidden border border-amber-500/20"
-        >
+      <div className="text-center px-6">
+        <div className="w-20 h-20 mx-auto mb-5 rounded-2xl bg-white p-2 shadow-sm flex items-center justify-center overflow-hidden border border-black/10">
           <img
             src={darshanLogo}
             alt="Darshan 360 logo"
             className="w-full h-full object-contain"
           />
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-3xl font-bold text-[#2C1810] dark:text-amber-100 mb-2 font-display tracking-tight"
-        >
-          Darshan 360
-        </motion.h1>
+        <h1 className="text-2xl font-bold text-[#161412] dark:text-[#F5F2EB] mb-1 font-display tracking-tight">
+          DARSHAN 360°
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="text-sm text-[#5A4A3A] dark:text-stone-400 mb-6 flex items-center justify-center gap-2"
-        >
-          <Sparkles className="w-4 h-4 text-[#FF9933]" />
-          Uttar Pradesh & Heritage Pilgrimage AI Portal
-        </motion.p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B43B16] dark:text-[#D99B26] mb-5">
+          Uttar Pradesh Travel Support System
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="flex gap-2 justify-center"
-        >
+        <div className="w-36 h-0.5 mx-auto bg-black/10 dark:bg-white/10 rounded-full overflow-hidden">
           <motion.div
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0 }}
-            className="w-3 h-3 rounded-full bg-[#FF9933]"
+            initial={{ x: '-100%' }}
+            animate={{ x: '100%' }}
+            transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
+            className="h-full w-1/2 bg-[#B43B16] dark:bg-[#D99B26]"
           />
-          <motion.div
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0.2 }}
-            className="w-3 h-3 rounded-full bg-[#FF9933]"
-          />
-          <motion.div
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0.4 }}
-            className="w-3 h-3 rounded-full bg-[#FF9933]"
-          />
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="text-xs text-[#5A4A3A] dark:text-stone-400 mt-6"
-        >
-          Preparing your sacred journey...
-        </motion.p>
+        </div>
       </div>
     </motion.div>
   );

@@ -614,8 +614,8 @@ function WomenSafetyPanelContent({
       <header className="border-b border-[var(--glass-border)] pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
-              <span className="w-2 h-2 rounded-full bg-red-500 animate-ping inline-block" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-[0.12em] bg-rose-700/10 text-rose-700 dark:text-rose-400 border border-rose-700/25">
+              <ShieldAlert className="w-3.5 h-3.5" />
               <span>{language === 'hi' ? 'उत्तर प्रदेश महिला सुरक्षा सेल 1090' : 'UP WOMEN SAFETY CELL 1090'}</span>
             </span>
 

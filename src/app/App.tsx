@@ -4,7 +4,7 @@ import { ChatPanel } from './components/ChatPanel';
 import { NewsPanel } from './components/NewsPanel';
 import { CopilotTimeline } from './components/CopilotTimeline';
 import { LoadingScreen } from './components/LoadingScreen';
-import { MPSitesShowcase } from './components/MPSitesShowcase';
+import { UPSitesShowcase } from './components/UPSitesShowcase';
 import { motion } from 'motion/react';
 import { 
   Sunrise, 
@@ -34,18 +34,19 @@ import {
   Home,
   User as UserIcon,
   LogIn,
-  Globe
+  Globe,
+  Landmark,
+  Compass
 } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 import darshanLogo from '../images/WhatsApp_Image_2025-11-27_at_2.16.38_PM-removebg-preview.png';
-import { MPSitesShowcase } from './components/MPSitesShowcase';
 import { 
   type TripItinerary, 
   insertPlaceIntoItinerary, 
   createItineraryFromSinglePlace,
   getPresetItineraries 
 } from './services/copilotService';
-import { type UttarPradeshDestination } from '../data/up-comprehensive-database';
+import { type UPPlace } from './services/uttarPradeshService';
 import { Capacitor } from '@capacitor/core';
 import { AndroidAppShell } from './components/android/AndroidAppShell';
 import { WomenSafetyPanel } from './components/WomenSafetyPanel';
@@ -77,18 +78,18 @@ import {
 export default function App() {
   const [theme, setTheme] = useState<'morning' | 'evening'>('morning');
   const [language, setLanguage] = useState<'en' | 'hi'>('en');
-  const [layoutMode, setLayoutMode] = useState<'home' | 'split' | 'fullchat' | 'fullmap' | 'news' | 'mpsites' | 'safety' | 'compare'>('home');
+  const [layoutMode, setLayoutMode] = useState<'home' | 'split' | 'fullchat' | 'fullmap' | 'news' | 'upsites' | 'safety' | 'compare'>('home');
   const [isLoading, setIsLoading] = useState(true);
 
-  // Landing Page & Firebase Auth State
+  // Landing Page & Firebase Auth State (Website showcase first on wide screens; native mobile app screen on phones)
   const [showLandingPage, setShowLandingPage] = useState<boolean>(() => {
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get('landing') === 'true') return true;
-      if (params.get('landing') === 'false' || params.get('app') === 'true' || params.get('mode') || params.get('safety_code')) {
+      if (params.get('landing') === 'false' || params.get('app') === 'true' || params.get('mode') || params.get('safety_code') || params.get('tab')) {
         return false;
       }
-      return false; // Show app directly with instant toggle to Landing Page, or default to false so app loads smoothly
+      return typeof window !== 'undefined' && window.innerWidth >= 1024;
     } catch {
       return false;
     }
@@ -278,10 +279,10 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    // Initial loading splash
+    // Fast initial splash
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1200);
+    }, 500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -308,21 +309,21 @@ export default function App() {
     }
   };
 
-  // Add place from Map to Copilot Trip
-  const handleAddPlaceToItinerary = (place: UttarPradeshDestination) => {
+  // Add place from Map or UP Heritage Atlas to Copilot Trip
+  const handleAddPlaceToItinerary = (place: UPPlace) => {
     let updated: TripItinerary;
     if (!activeItinerary || !activeItinerary.stops || activeItinerary.stops.length === 0) {
-      updated = createItineraryFromSinglePlace(place as any, language);
+      updated = createItineraryFromSinglePlace(place, language);
     } else {
-      updated = insertPlaceIntoItinerary(activeItinerary, place as any);
+      updated = insertPlaceIntoItinerary(activeItinerary, place);
     }
     setActiveItinerary(updated);
     setSelectedMapCoordinates(place.coordinates);
     setIsCopilotOpen(true);
     toast.success(
       language === 'hi'
-        ? `${place.name.hi} को यात्रा में जोड़ा गया!`
-        : `Added ${place.name.en} to your trip plan!`
+        ? `${place.hindiName || place.name} को यात्रा में जोड़ा गया!`
+        : `Added ${place.name} to your trip plan!`
     );
   };
 
@@ -348,21 +349,21 @@ export default function App() {
   }
 
   const sidebarQuickPrompts = language === 'hi' ? [
-    { id: 1, icon: '🏛️', label: 'Bateshwar & Mitawali Circuit', query: 'ग्वालियर से बटेश्वर और मितावली चौसठ योगिनी मंदिर का 4 घंटे का हेरिटेज रूट और इतिहास बताएं।' },
-    { id: 2, icon: '⏱️', label: 'Running 20m Late, Replan', query: 'मैं 20 मिनट लेट चल रहा हूँ, कृपया मेरी यात्रा का समय रीशेड्यूल करें और वापसी का ध्यान रखें।' },
-    { id: 3, icon: '🏰', label: 'Gwalior Fort & Padhavali Trail', query: 'ग्वालियर किला और गढ़ी पढ़ावली के मध्ययुगीन स्थापत्य व नक्काशी का विस्तृत रूट व टाइमलाइन प्लान बनाएं।' },
-    { id: 4, icon: '🛕', label: 'Kakanmath (Suhania) Architecture', query: 'ककनमठ शिव मंदिर सुहानिया (मुरैना) की बिना गारे की वास्तुकला, पहुंचने का मार्ग और सुरक्षा सलाह बताएं।' },
-    { id: 5, icon: '📊', label: 'MP Heritage Telemetry & Feasibility', query: 'मुरैना और चंबल हेरिटेज सर्किट में अभी भ्रमण के लिए सड़क मार्ग, समय और सुरक्षा स्थिति कैसी है?' },
-    { id: 6, icon: '🌿', label: 'Lesser-Known MP Heritage Gems', query: 'मध्य प्रदेश की अनदेखी ऐतिहासिक धरोहरें जैसे कोषकमहल (चंदेरी), दुबकुंड और बटेश्वर की सूची व विवरण दें।' },
-    { id: 7, icon: '👑', label: 'Orchha Palaces & Ram Raja Temple', query: 'ओरछा के राजमहल, जहाँगीर महल और राम राजा मंदिर का एक दिवसीय संपूर्ण यात्रा प्लान बनाएं।' }
+    { id: 1, num: '01', label: 'अयोध्या राम मंदिर व सरयू सर्किट', query: 'अयोध्या जंक्शन से 4 घंटे का श्री राम जन्मभूमि, हनुमानगढ़ी, कनक भवन और सरयू आरती दर्शन प्लान बनाएं।' },
+    { id: 2, num: '02', label: '20 मिनट लेट — यात्रा री-प्लान', query: 'मैं 20 मिनट लेट चल रहा हूँ, कृपया मेरी यात्रा का समय रीशेड्यूल करें और वापसी की ट्रेन का ध्यान रखें।' },
+    { id: 3, num: '03', label: 'काशी विश्वनाथ व सारनाथ रूट', query: 'वाराणसी में काशी विश्वनाथ धाम, दशाश्वमेध गंगा आरती और सारनाथ धमेख स्तूप का संपूर्ण यात्रा प्लान बनाएं।' },
+    { id: 4, num: '04', label: 'आगरा ताज, फतेहपुर व बटेश्वर', query: 'आगरा में ताज महल, मेहताब बाग़, फतेहपुर सीकरी और बटेश्वर (101 यमुना मंदिर) का हेरिटेज रूट बताएं।' },
+    { id: 5, num: '05', label: 'बुंदेलखंड: झांसी, कालिंजर, देवगढ़', query: 'उत्तर प्रदेश के बुंदेलखंड क्षेत्र में झांसी किला, कालिंजर दुर्ग (बांदा) और गुप्तकालीन देवगढ़ मंदिर की जानकारी दें।' },
+    { id: 6, num: '06', label: 'यूपी लाइव भीड़ व दर्शन स्थिति', query: 'अयोध्या, वाराणसी और मथुरा-वृंदावन में अभी दर्शन भीड़, कतार समय और जाने की सुगमता कैसी है?' },
+    { id: 7, num: '07', label: 'लखनऊ इमामबाड़ा व नैमिषारण्य', query: 'लखनऊ बड़ा इमामबाड़ा, रूमी दरवाज़ा और सीतापुर नैमिषारण्य चक्रतीर्थ की एक दिवसीय यात्रा योजना बताएं।' }
   ] : [
-    { id: 1, icon: '🏛️', label: 'Bateshwar & Mitawali Circuit', query: 'Plan a 4-hour heritage circuit from Gwalior covering Bateshwar (200 temples) and Mitawali Chausath Yogini.' },
-    { id: 2, icon: '⏱️', label: 'Running 20m Late, Replan', query: 'I am running 20 minutes late, please replan my itinerary to protect my return deadline.' },
-    { id: 3, icon: '🏰', label: 'Gwalior Fort & Padhavali Trail', query: 'Create a curated trail from Gwalior Fort to Garhi Padhavali covering medieval architecture and friezes.' },
-    { id: 4, icon: '🛕', label: 'Kakanmath (Suhania) Architecture', query: 'Tell me about Kakanmath Shiva Temple in Morena, its mortarless dry masonry, route access, and timings.' },
-    { id: 5, icon: '📊', label: 'MP Heritage Telemetry & Feasibility', query: 'What is the current travel feasibility, road connectivity, and visiting advice for Morena heritage clusters?' },
-    { id: 6, icon: '🌿', label: 'Lesser-Known MP Heritage Gems', query: 'Show me lesser-known heritage wonders of Madhya Pradesh including Koshak Mahal Chanderi and Bateshwar.' },
-    { id: 7, icon: '👑', label: 'Orchha Palaces & Ram Raja Temple', query: 'Plan a day itinerary for Orchha covering Orchha Palace Complex, Chaturbhuj Temple, and Ram Raja Temple.' }
+    { id: 1, num: '01', label: 'Ayodhya Dham & Saryu Circuit', query: 'Plan a 4-hour Ayodhya itinerary covering Ram Janmabhoomi Mandir, Hanumangarhi, Kanak Bhawan & Saryu Aarti.' },
+    { id: 2, num: '02', label: 'Running 20m Late, Replan', query: 'I am running 20 minutes late, please replan my itinerary to protect my return train deadline.' },
+    { id: 3, num: '03', label: 'Kashi Ghats & Sarnath Stupa', query: 'Create a Varanasi trail uniting Kashi Vishwanath Dham, Assi-Dashashwamedh Ganga Aarti, and Sarnath Dhamek Stupa.' },
+    { id: 4, num: '04', label: 'Agra, Fatehpur & Bateshwar UP', query: 'Plan an Agra heritage trail covering Taj Mahal, Baby Taj, Fatehpur Sikri & hidden Bateshwar 101 Yamuna Temples.' },
+    { id: 5, num: '05', label: 'UP Bundelkhand: Kalinjar & Deogarh', query: 'Tell me about UP Bundelkhand hidden gems: Jhansi Fort, Kalinjar Fort Banda, and 500 CE Deogarh Dashavatara.' },
+    { id: 6, num: '06', label: 'UP Live Crowd & Travel Feasibility', query: 'What is the current crowd wait time, darshan status, and highway travel feasibility across Ayodhya, Kashi & Mathura?' },
+    { id: 7, num: '07', label: 'Lucknow Awadh & Naimisharanya', query: 'Create a 1-day heritage itinerary uniting Lucknow Bara Imambara, Rumi Darwaza, Chota Imambara & Naimisharanya.' }
   ];
 
   // Full Landing Page Experience (can be opened anytime via Home button or ?landing=true)
@@ -371,7 +372,7 @@ export default function App() {
       <>
         <Toaster position="top-right" richColors />
         <LandingPage
-          onLaunchApp={(initialMode = 'split', prompt) => {
+          onLaunchApp={(initialMode = 'home', prompt) => {
             setShowLandingPage(false);
             if (initialMode) {
               setLayoutMode(initialMode);
@@ -517,224 +518,201 @@ export default function App() {
         </div>
       )}
 
-      {/* Top Main Navigation Bar - Visible on all pages EXCEPT desktop fullchat */}
-      <motion.header
-        initial={{ y: -50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className={`w-full z-[100] glass border-b border-[var(--glass-border)] backdrop-blur-md flex-shrink-0 ${
+      {/* Unified Slim Top Header - Visible across mobile & web (hidden on desktop fullchat where sidebar anchors nav) */}
+      <header
+        className={`w-full z-[100] bg-[var(--card-bg)]/95 backdrop-blur-md border-b border-[var(--glass-border)] flex-shrink-0 ${
           layoutMode === 'fullchat' ? 'lg:hidden' : ''
         }`}
       >
-        <div className="w-full px-3 py-2.5 flex items-center justify-between gap-3 md:px-7">
-          {/* Brand Identity - Tapping returns to App Home */}
-          <div 
+        <div className="w-full h-14 lg:h-16 px-3.5 lg:px-7 flex items-center justify-between gap-2">
+          {/* Brand Crest */}
+          <div
             onClick={() => setLayoutMode('home')}
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center gap-2.5 cursor-pointer min-w-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-white p-1 shadow-sm flex-shrink-0 overflow-hidden border border-[var(--glass-border)] group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-lg bg-white p-1 border border-[var(--glass-border)] flex-shrink-0 overflow-hidden">
               <img src={darshanLogo} alt="Darshan 360 logo" className="w-full h-full object-contain" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-base md:text-xl font-bold tracking-tight text-[var(--text-primary)] font-display">
+                <span className="text-sm lg:text-base font-bold tracking-tight text-[var(--text-primary)] font-display truncate">
                   DARSHAN 360°
-                </h1>
-                <span className="text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border border-[var(--accent-primary)]/20 uppercase">
-                  Madhya Pradesh
+                </span>
+                <span className="hidden sm:inline-block h-3.5 w-px bg-[var(--glass-border)]" />
+                <span className="text-[10px] font-semibold tracking-[0.12em] text-[var(--accent-primary)] uppercase truncate">
+                  {language === 'hi' ? 'उत्तर प्रदेश' : 'Uttar Pradesh'}
                 </span>
               </div>
-              <p className="text-[11px] font-medium text-[var(--text-secondary)] hidden sm:block tracking-normal">
-                {language === 'hi' ? 'मध्य प्रदेश पर्यटन एवं सांस्कृतिक धरोहर अन्वेषक' : 'Madhya Pradesh Tourism & Heritage Portal'}
-              </p>
             </div>
           </div>
 
-          {/* Center Mode Switcher - Modern Segmented Travel Navigation (Desktop Only) */}
-          <div className="hidden lg:flex glass rounded-full p-1 items-center gap-1 shadow-sm border border-[var(--glass-border)]">
-            {/* MP Heritage Sites Page */}
-            <button
-              onClick={() => setLayoutMode('home')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                layoutMode === 'home'
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-              title={language === 'hi' ? 'मुख्य पृष्ठ' : 'Home Feed'}
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>{language === 'hi' ? 'होम' : 'Home'}</span>
-            </button>
-            <button
-              onClick={() => setLayoutMode('mpsites')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer relative ${
-                layoutMode === 'mpsites'
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-              title={language === 'hi' ? 'मध्य प्रदेश की धरोहर, संस्कृति और पर्यटन स्थल' : 'Madhya Pradesh Heritage Sites & Culture'}
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span>{language === 'hi' ? 'धरोहर' : 'MP Sites'}</span>
-            </button>
-            <button
-              onClick={() => setLayoutMode('news')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer relative ${
-                layoutMode === 'news'
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-              title={language === 'hi' ? 'मध्य प्रदेश की धरोहर, संस्कृति और पर्यटन स्थल' : 'Madhya Pradesh Heritage Sites & Culture'}
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span>{language === 'hi' ? 'धरोहर स्थल' : 'Heritage Sites'}</span>
-            </button>
+          {/* Desktop Editorial Navigation Bar */}
+          <nav className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-secondary)]/70 border border-[var(--glass-border)]">
+            {[
+              { id: 'home' as const, icon: Home, label: language === 'hi' ? 'होम' : 'Home' },
+              { id: 'upsites' as const, icon: Landmark, label: language === 'hi' ? 'यूपी धरोहर' : 'UP Atlas' },
+              { id: 'fullmap' as const, icon: MapIcon, label: language === 'hi' ? 'मानचित्र' : 'Map' },
+              { id: 'split' as const, icon: Columns2, label: language === 'hi' ? 'प्लानर' : 'Planner' },
+              { id: 'news' as const, icon: Newspaper, label: language === 'hi' ? 'बुलेटिन' : 'Dispatches' },
+              { id: 'fullchat' as const, icon: MessageSquare, label: language === 'hi' ? 'दिशा AI' : 'Disha AI' },
+              { id: 'compare' as const, icon: Scale, label: language === 'hi' ? 'किराया' : 'Fares' },
+            ].map((item) => {
+              const NavIcon = item.icon;
+              const isActive = layoutMode === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setLayoutMode(item.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'bg-[var(--card-bg)] text-[var(--text-primary)] shadow-xs border border-[var(--glass-border)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  <NavIcon className={`w-3.5 h-3.5 ${isActive ? 'text-[var(--accent-primary)]' : ''}`} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
 
-            {/* Interactive Map */}
-            <button
-              onClick={() => setLayoutMode('fullmap')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                layoutMode === 'fullmap'
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-              title={language === 'hi' ? 'मध्य प्रदेश इंटरैक्टिव मानचित्र' : 'Madhya Pradesh Interactive Map'}
-            >
-              <MapIcon className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">{language === 'hi' ? 'मानचित्र' : 'Explore Map'}</span>
-            </button>
-
-            {/* Split Planner */}
-            <button
-              onClick={() => setLayoutMode('split')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                layoutMode === 'split'
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-              title={language === 'hi' ? 'द्वैत यात्रा प्लानर (मानचित्र + परामर्श)' : 'Trip Planner (Map + Guide)'}
-            >
-              <Columns2 className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">{language === 'hi' ? 'टूर प्लानर' : 'Trip Planner'}</span>
-            </button>
-
-            {/* Travel Bulletins */}
-            <button
-              onClick={() => setLayoutMode('news')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer relative ${
-                layoutMode === 'news'
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-              title={language === 'hi' ? 'मध्य प्रदेश ताज़ा यात्रा बुलेटिन व स्थिति' : 'Live MP Travel Bulletins & Crowd Advisory'}
-            >
-              <Newspaper className="w-3.5 h-3.5" />
-              <span>{language === 'hi' ? 'यात्रा बुलेटिन' : 'Travel Updates'}</span>
-            </button>
-
-            {/* Travel Concierge / AI Guide */}
-            <button
-              onClick={() => setLayoutMode('fullchat')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                layoutMode === 'fullchat'
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-              title={language === 'hi' ? 'दिशा AI यात्रा मार्गदर्शक' : 'AI Travel Guide'}
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">{language === 'hi' ? 'दिशा AI गाइड' : 'Travel Guide'}</span>
-            </button>
-
-            {/* Women Safety Page Navigation Button */}
             <button
               onClick={() => setLayoutMode('safety')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer relative ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                 layoutMode === 'safety'
-                  ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'bg-rose-700 text-white shadow-xs'
+                  : 'text-rose-700 dark:text-rose-400 hover:bg-rose-700/10'
               }`}
-              title={language === 'hi' ? 'महिला सुरक्षा एवं 1090 आपातकालीन लोकेशन शेयरिंग पोर्टल' : 'Women Safety & Emergency 1090 Portal'}
             >
               <ShieldAlert className="w-3.5 h-3.5" />
-              <span>{language === 'hi' ? 'महिला सुरक्षा' : 'Safety 1090'}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+              <span>{language === 'hi' ? 'सुरक्षा 1090' : '1090 SOS'}</span>
             </button>
 
-            {/* Travel Price Comparison Navigation Button */}
             <button
-              onClick={() => setLayoutMode('compare')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer relative ${
-                layoutMode === 'compare'
-                  ? 'bg-orange-600 text-white shadow-sm'
+              onClick={() => setIsCopilotOpen(prev => !prev)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
+                isCopilotOpen
+                  ? 'bg-[var(--accent-primary)] text-white shadow-xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
-              title={language === 'hi' ? 'यात्रा किराया तुलना एवं बुकिंग पोर्टल' : 'D360 Travel Price Comparison & Booking'}
+              title={language === 'hi' ? 'यात्रा कोपायलट' : 'Trip Copilot'}
             >
-              <Scale className="w-3.5 h-3.5 text-orange-400" />
-              <span>{language === 'hi' ? 'किराया तुलना' : 'Price Compare'}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <Route className="w-3.5 h-3.5" />
+              <span className="hidden xl:inline">{language === 'hi' ? 'कोपायलट' : 'Copilot'}</span>
+              {activeItinerary && (
+                <span className="text-[10px] font-bold tabular-nums px-1.5 rounded bg-black/10 dark:bg-white/15">
+                  {activeItinerary.stops.length}
+                </span>
+              )}
             </button>
+          </nav>
 
-            {/* Global Voice SOS Active Indicator */}
+          {/* Compact Utility Controls (Mobile + Desktop) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             {isVoiceSosActive && (
               <button
                 type="button"
                 onClick={() => setLayoutMode('safety')}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30 animate-pulse cursor-pointer shadow-2xs"
-                title="Voice SOS Active: Listening for 'I am in danger'"
+                className="flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-rose-700 text-white animate-pulse cursor-pointer"
+                title="Voice SOS Active"
               >
-                <Mic className="w-3 h-3 text-red-500 animate-bounce" />
-                <span>Voice SOS</span>
+                <Mic className="w-3 h-3" />
+                <span className="hidden sm:inline">SOS</span>
               </button>
             )}
 
-            {/* AI Travel Copilot Timeline Drawer Toggle */}
+            {/* Mobile 1-Tap 1090 Safety & Active Copilot Chip */}
+            {activeItinerary && (
+              <button
+                onClick={() => setIsCopilotOpen(prev => !prev)}
+                className="lg:hidden px-2 py-1 rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border border-[var(--accent-primary)]/25 text-[11px] font-semibold flex items-center gap-1 cursor-pointer tabular-nums"
+                title="Open Active Trip Copilot"
+              >
+                <Route className="w-3.5 h-3.5" />
+                <span>{activeItinerary.stops.length}</span>
+              </button>
+            )}
+
             <button
               onClick={() => {
-                setIsCopilotOpen(prev => !prev);
+                setLayoutMode('safety');
+                setMobileTab('safety');
               }}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer relative ${
-                isCopilotOpen
-                  ? 'bg-orange-600 text-white shadow-sm'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              className={`lg:hidden px-2 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 border cursor-pointer transition ${
+                layoutMode === 'safety'
+                  ? 'bg-rose-700 text-white border-rose-700'
+                  : 'border-rose-700/30 text-rose-700 dark:text-rose-400 bg-rose-700/5'
               }`}
-              title={language === 'hi' ? 'एआई यात्रा कोपायलट टाइमलाइन' : 'AI Trip Copilot Timeline'}
+              title="UP Women Safety 1090"
             >
-              <Route className="w-3.5 h-3.5 text-orange-500" />
-              <span className="hidden sm:inline">{language === 'hi' ? 'कोपायलट' : 'Copilot'}</span>
-              {activeItinerary && (
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              )}
+              <ShieldAlert className="w-3.5 h-3.5" />
+              <span>1090</span>
             </button>
-          </div>
 
-          {/* Right Controls: Helpline, Language & Theme (Clean Original Layout) */}
-          <div className="flex items-center gap-2 md:gap-3">
-            {/* Landing Page Home Button */}
+            {/* Desktop Website Overview Toggle */}
             <button
               onClick={() => setShowLandingPage(true)}
-              className="glass p-2 rounded-full shadow-sm hover:scale-105 transition-all text-xs border border-[var(--glass-border)] cursor-pointer text-[var(--accent-primary)] hover:border-[var(--accent-primary)]"
-              title={language === 'hi' ? 'मुख्य लैंडिंग पृष्ठ' : 'Go to Landing Page'}
+              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--glass-border)] bg-[var(--bg-secondary)]/50 hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
+              title={language === 'hi' ? 'वेबसाइट पोर्टल अवलोकन' : 'Website Portal Overview'}
             >
-              <Home className="w-4 h-4" />
+              <Compass className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+              <span className="hidden xl:inline">{language === 'hi' ? 'वेबसाइट' : 'Overview'}</span>
             </button>
 
-            {/* User Profile / Firebase Auth Button */}
+            {/* Helpline (Wide Desktop) */}
+            <a
+              href="tel:18001805145"
+              className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold tabular-nums text-[var(--text-secondary)] hover:text-[var(--accent-primary)] border border-[var(--glass-border)] transition"
+              title="UP Tourism 24x7 Helpline: 1800-180-5145"
+            >
+              <PhoneCall className="w-3 h-3 text-[var(--accent-primary)]" />
+              <span>1800-180-5145</span>
+            </a>
+
+            {/* Bilingual Toggle */}
+            <div className="flex items-center rounded-lg border border-[var(--glass-border)] bg-[var(--bg-secondary)]/60 p-0.5 text-[11px] font-semibold">
+              <button
+                onClick={() => setLanguage('en')}
+                className={`px-1.5 py-0.5 rounded-md transition cursor-pointer ${
+                  language === 'en' ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]' : 'text-[var(--text-secondary)]'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => setLanguage('hi')}
+                className={`px-1.5 py-0.5 rounded-md transition cursor-pointer ${
+                  language === 'hi' ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]' : 'text-[var(--text-secondary)]'
+                }`}
+              >
+                हिं
+              </button>
+            </div>
+
+            {/* Atmosphere Toggle */}
+            <button
+              onClick={toggleTheme}
+              className="p-1.5 sm:p-2 rounded-lg border border-[var(--glass-border)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] transition cursor-pointer"
+              title={theme === 'morning' ? 'Evening Obsidian Mode' : 'Morning Sandstone Mode'}
+            >
+              {theme === 'morning' ? <Sunrise className="w-3.5 h-3.5 text-[var(--accent-primary)]" /> : <Moon className="w-3.5 h-3.5 text-[var(--accent-primary)]" />}
+            </button>
+
+            {/* Profile / Sign In */}
             {currentUser ? (
               <button
                 onClick={() => {
                   setAuthModalMode('signin');
                   setIsAuthModalOpen(true);
                 }}
-                className="glass px-2.5 py-1 rounded-full shadow-sm hover:scale-105 transition-all text-xs border border-[var(--glass-border)] hover:border-amber-500 cursor-pointer flex items-center gap-1.5"
+                className="flex items-center gap-1.5 p-1 sm:px-2 sm:py-1 rounded-lg border border-[var(--glass-border)] hover:border-[var(--accent-primary)] cursor-pointer transition"
                 title={currentUser.displayName || 'User Profile'}
               >
                 <img
                   src={currentUser.photoURL || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(currentUser.displayName || 'User')}`}
                   alt={currentUser.displayName || 'User'}
-                  className="w-5 h-5 rounded-full border border-amber-500 object-cover"
+                  className="w-6 h-6 rounded-md object-cover"
                 />
-                <span className="hidden md:inline font-bold text-xs text-[var(--text-primary)] max-w-[80px] truncate">
+                <span className="hidden xl:inline font-semibold text-xs text-[var(--text-primary)] max-w-[70px] truncate">
                   {currentUser.displayName?.split(' ')[0] || 'Yatri'}
                 </span>
               </button>
@@ -744,94 +722,25 @@ export default function App() {
                   setAuthModalMode('signin');
                   setIsAuthModalOpen(true);
                 }}
-                className="glass px-2.5 py-1 rounded-full shadow-sm hover:scale-105 transition-all text-xs border border-amber-500/40 hover:border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold cursor-pointer flex items-center gap-1.5"
-                title={language === 'hi' ? 'साइन इन या पंजीकरण करें' : 'Sign In or Register'}
+                className="px-2.5 py-1.5 rounded-lg border border-[var(--glass-border)] hover:border-[var(--accent-primary)] bg-[var(--bg-secondary)]/50 text-xs font-semibold text-[var(--text-primary)] cursor-pointer flex items-center gap-1.5 transition"
+                title={language === 'hi' ? 'साइन इन या पंजीकरण करें' : 'Sign In'}
               >
-                <LogIn className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                <LogIn className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                 <span className="hidden md:inline">{language === 'hi' ? 'लॉग इन' : 'Sign In'}</span>
               </button>
             )}
 
-            {/* Mobile Phone Helpline Button */}
-            <a
-              href="tel:18002330303"
-              className="lg:hidden glass p-1.5 rounded-full shadow-sm text-xs border border-[var(--glass-border)] text-[var(--accent-primary)] flex items-center justify-center cursor-pointer"
-              title="MP Tourism 24x7 Toll-Free Helpline: 1800-233-0303"
-            >
-              <PhoneCall className="w-3.5 h-3.5" />
-            </a>
-
-            {/* Official Toll-Free Helpline Badge (Desktop) */}
-            <a
-              href="tel:18002330303"
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-primary)] glass border border-[var(--glass-border)] transition-colors"
-              title="MP Tourism 24x7 Toll-Free Helpline: 1800-233-0303"
-            >
-              <PhoneCall className="w-3 h-3 text-[var(--accent-primary)]" />
-              <span>1800-233-0303</span>
-            </a>
-
-            {/* Language Switcher */}
-            <div className="glass rounded-full p-0.5 flex items-center border border-[var(--glass-border)] shadow-sm">
-              <button
-                onClick={() => setLanguage('en')}
-                className={`px-2 py-0.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  language === 'en'
-                    ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                onClick={() => setLanguage('hi')}
-                className={`px-2 py-0.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  language === 'hi'
-                    ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                हिन्दी
-              </button>
-            </div>
-
-            {/* Theme Switcher */}
-            <button
-              onClick={toggleTheme}
-              className="glass p-2 rounded-full shadow-sm hover:scale-105 transition-all text-xs border border-[var(--glass-border)] cursor-pointer text-[var(--text-primary)]"
-              title={theme === 'morning' ? 'Switch to Evening Aarti Atmosphere' : 'Switch to Morning Atmosphere'}
-            >
-              {theme === 'morning' ? (
-                <Sunrise className="w-4 h-4 text-[var(--accent-primary)]" />
-              ) : (
-                <Moon className="w-4 h-4 text-[var(--accent-primary)]" />
-              )}
-            </button>
-
-            {/* Full Screen Window Button */}
+            {/* Full Screen (Desktop Only) */}
             <button
               onClick={toggleWindowFullScreen}
-              className={`glass p-2 rounded-full shadow-sm hover:scale-105 transition-all text-xs border cursor-pointer ${
-                isWindowFullScreen
-                  ? 'border-[var(--accent-primary)] text-[var(--accent-primary)] bg-[var(--accent-primary)]/10 shadow-sm'
-                  : 'border-[var(--glass-border)] text-[var(--text-primary)]'
-              }`}
-              title={
-                isWindowFullScreen
-                  ? (language === 'hi' ? 'पूर्ण स्क्रीन विंडो से बाहर निकलें (Esc)' : 'Exit Full Screen Window (Esc)')
-                  : (language === 'hi' ? 'पूर्ण स्क्रीन विंडो (Esc से बाहर निकलें)' : 'Full Screen Window (Press Esc to exit)')
-              }
-              aria-label={isWindowFullScreen ? 'Exit Full Screen Window' : 'Full Screen Window'}
+              className="hidden lg:flex p-2 rounded-lg border border-[var(--glass-border)] hover:border-[var(--accent-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
+              title={isWindowFullScreen ? 'Exit Full Screen' : 'Full Screen'}
             >
-              {isWindowFullScreen ? (
-                <Shrink className="w-4 h-4 text-[var(--accent-primary)]" />
-              ) : (
-                <Fullscreen className="w-4 h-4 text-[var(--accent-primary)]" />
-              )}
+              {isWindowFullScreen ? <Shrink className="w-3.5 h-3.5" /> : <Fullscreen className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* Left Sidebar - Displayed ONLY in Full-Screen Chatbot Mode on Desktop */}
       {layoutMode === 'fullchat' && (
@@ -855,7 +764,7 @@ export default function App() {
                       </h1>
                     </div>
                     <span className="text-[9px] font-semibold tracking-wider px-1.5 py-0.2 rounded-full bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border border-[var(--accent-primary)]/20 uppercase">
-                      Beyond The Fort
+                      Uttar Pradesh
                     </span>
                   </div>
                 )}
@@ -914,14 +823,14 @@ export default function App() {
               </button>
 
               <button
-                onClick={() => setLayoutMode('mpsites')}
+                onClick={() => setLayoutMode('upsites')}
                 className={`col-span-2 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold hover:bg-orange-500/10 hover:border-orange-500/30 text-[var(--text-primary)] border transition-all cursor-pointer ${
-                  layoutMode === 'mpsites' ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/10' : 'glass border-[var(--glass-border)]'
+                  layoutMode === 'upsites' ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/10' : 'glass border-[var(--glass-border)]'
                 }`}
-                title={language === 'hi' ? 'म.प्र. धरोहर स्थल' : 'MP Heritage Sites'}
+                title={language === 'hi' ? 'यूपी धरोहर स्थल' : 'UP Heritage Atlas'}
               >
                 <Globe className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-                {!isSidebarCollapsed && <span>{language === 'hi' ? 'म.प्र. धरोहर स्थल' : 'MP Heritage Sites'}</span>}
+                {!isSidebarCollapsed && <span>{language === 'hi' ? 'यूपी धरोहर स्थल' : 'UP Heritage Atlas'}</span>}
               </button>
 
               <button
@@ -938,28 +847,28 @@ export default function App() {
             <div className="flex flex-col min-h-0 flex-1 overflow-hidden mt-1">
               {!isSidebarCollapsed && (
                 <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-primary)] px-1 mb-1.5 flex items-center justify-between flex-shrink-0">
-                  <span>{language === 'hi' ? 'प्रमुख पर्यटन परिपथ' : 'Featured Heritage Routes'}</span>
+                  <span>{language === 'hi' ? 'प्रमुख यूपी परिपथ' : 'Featured UP Circuits'}</span>
                   <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-orange-500/10 text-orange-600 font-semibold">
-                    MP Tourism
+                    UP Tourism
                   </span>
                 </div>
               )}
 
               {/* Scrollable List of Curated Trails in Left Sidebar */}
-              <div className="flex flex-col gap-1.5 overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-orange-500/20 flex-1 min-h-0">
+              <div className="flex flex-col gap-1.5 overflow-y-auto pr-1 scrollbar-thin flex-1 min-h-0">
                 {sidebarQuickPrompts.map((action) => (
                   <button
                     key={action.id}
                     onClick={() => {
                       setExternalChatPrompt(action.query);
-                      if (layoutMode === 'mpsites') setLayoutMode('split');
+                      if (layoutMode === 'upsites') setLayoutMode('split');
                     }}
-                    className={`w-full text-left p-2 rounded-xl text-xs font-medium glass hover:bg-orange-500/15 hover:border-orange-500/40 text-[var(--text-primary)] transition-all border border-[var(--glass-border)] shadow-xs flex items-center gap-2 cursor-pointer group flex-shrink-0 ${
+                    className={`w-full text-left p-2 rounded-xl text-xs font-medium bg-[var(--card-bg)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] transition-all border border-[var(--glass-border)] flex items-center gap-2.5 cursor-pointer group flex-shrink-0 ${
                       isSidebarCollapsed ? 'justify-center' : 'justify-start'
                     }`}
                     title={action.label}
                   >
-                    <span className="text-sm flex-shrink-0 group-hover:scale-115 transition-transform">{action.icon}</span>
+                    <span className="text-[10px] font-bold tabular-nums text-[var(--accent-primary)] flex-shrink-0">{action.num}</span>
                     {!isSidebarCollapsed && (
                       <span className="truncate flex-1 text-[11px] leading-tight font-medium">
                         {action.label}
@@ -975,17 +884,17 @@ export default function App() {
           <div className="flex flex-col gap-2.5 pt-2.5 border-t border-[var(--glass-border)] flex-shrink-0">
             {/* Toll-free Helpline */}
             <a
-              href="tel:18002330303"
+              href="tel:18001805145"
               className={`flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-primary)] glass border border-[var(--glass-border)] transition-colors cursor-pointer ${
                 isSidebarCollapsed ? 'justify-center' : 'justify-start'
               }`}
-              title="MP Tourism 24x7 Toll-Free Helpline: 1800-233-0303"
+              title="UP Tourism 24x7 Toll-Free Helpline: 1800-180-5145"
             >
               <PhoneCall className="w-4 h-4 text-[var(--accent-primary)] flex-shrink-0" />
               {!isSidebarCollapsed && (
                 <div className="min-w-0 text-left">
-                  <p className="text-[9px] text-[var(--text-secondary)] leading-tight">MP Tourism Helpline</p>
-                  <p className="text-xs font-bold text-[var(--text-primary)] leading-none">1800-233-0303</p>
+                  <p className="text-[9px] text-[var(--text-secondary)] leading-tight">UP Tourism Helpline</p>
+                  <p className="text-xs font-bold text-[var(--text-primary)] leading-none">1800-180-5145</p>
                 </div>
               )}
             </a>
@@ -1054,8 +963,8 @@ export default function App() {
 
             {!isSidebarCollapsed && (
               <div className="flex items-center gap-1.5 text-[10px] text-[var(--text-secondary)] px-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-500 flex-shrink-0" />
-                <span className="truncate">MP Tourism Verified Intelligence</span>
+                <ShieldCheck className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                <span className="truncate">UP Tourism &amp; ASI Verified</span>
               </div>
             )}
           </div>
@@ -1065,7 +974,7 @@ export default function App() {
       {/* Main Dual-Pillar Content Layout */}
       <main className="flex-1 w-full min-h-0 relative overflow-hidden">
         {layoutMode === 'home' && (
-          <div className="w-full h-full overflow-y-auto min-h-0 flex flex-col pb-24 lg:pb-8">
+          <div className="w-full h-full overflow-y-auto min-h-0 flex flex-col">
             <AppHomeFeed
               onNavigateTab={(tab, prompt) => {
                 if (tab === 'home') {
@@ -1077,6 +986,9 @@ export default function App() {
                 } else if (tab === 'map') {
                   setLayoutMode('fullmap');
                   setMobileTab('map');
+                } else if (tab === 'sites') {
+                  setLayoutMode('upsites');
+                  setMobileTab('news');
                 } else if (tab === 'compare') {
                   setLayoutMode('compare');
                 } else if (tab === 'chat') {
@@ -1208,7 +1120,7 @@ export default function App() {
         )}
 
         {layoutMode === 'news' && (
-          <div className="w-full h-full max-w-7xl mx-auto min-h-0 flex flex-col pb-16 lg:pb-0">
+          <div className="w-full h-full max-w-7xl mx-auto min-h-0 flex flex-col">
             <NewsPanel
               theme={theme}
               language={language}
@@ -1221,9 +1133,9 @@ export default function App() {
           </div>
         )}
 
-        {layoutMode === 'mpsites' && (
-          <div className="w-full h-full min-h-0 overflow-hidden pb-16 lg:pb-0">
-            <MPSitesShowcase
+        {layoutMode === 'upsites' && (
+          <div className="w-full h-full min-h-0 overflow-hidden">
+            <UPSitesShowcase
               theme={theme}
               language={language}
               onFocusMapLocation={(coords) => {
@@ -1242,7 +1154,7 @@ export default function App() {
         )}
 
         {layoutMode === 'safety' && (
-          <div className="w-full h-full max-w-7xl mx-auto min-h-0 flex flex-col pb-16 lg:pb-0">
+          <div className="w-full h-full max-w-7xl mx-auto min-h-0 flex flex-col">
             <WomenSafetyPanel
               theme={theme}
               language={language}
@@ -1253,13 +1165,16 @@ export default function App() {
               }}
               initialCode={safetyInitialCode}
               initialTab={safetyInitialTab}
-              onOpenMap={() => setLayoutMode('map')}
+              onOpenMap={() => {
+                setLayoutMode('fullmap');
+                setMobileTab('map');
+              }}
             />
           </div>
         )}
 
         {layoutMode === 'compare' && (
-          <div className="w-full h-full max-w-7xl mx-auto min-h-0 flex flex-col pb-16 lg:pb-0">
+          <div className="w-full h-full max-w-7xl mx-auto min-h-0 flex flex-col">
             <TravelComparisonPanel
               theme={theme}
               language={language}
@@ -1297,127 +1212,49 @@ export default function App() {
         />
       </main>
 
-      {/* Floating Disha AI Concierge Action (Mobile Only, Bottom-Right) */}
-      <div className="lg:hidden fixed bottom-20 right-4 z-[95]">
-        <button
-          onClick={() => {
-            setLayoutMode('fullchat');
-            setMobileTab('chat');
-          }}
-          className="touch-target px-4 py-2.5 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-white shadow-xl shadow-amber-600/30 flex items-center gap-2 border border-white/20 active:scale-95 transition-all cursor-pointer"
-          title={language === 'hi' ? 'दिशा AI से बात करें' : 'Talk to Disha AI'}
-        >
-          <div className="relative">
-            <MessageSquare className="w-4 h-4 text-white" />
-            <span className="w-2 h-2 rounded-full bg-emerald-400 absolute -top-0.5 -right-0.5 animate-pulse" />
-          </div>
-          <span className="text-xs font-bold font-sans tracking-wide">
-            {language === 'hi' ? 'दिशा AI' : 'Disha AI'}
-          </span>
-        </button>
-      </div>
-
-      {/* Mobile Bottom Navigation Bar (Fixed, Safe-Area Aware, 48px+ Targets) */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-[90] glass border-t border-[var(--glass-border)] backdrop-blur-xl px-2 py-1 flex items-center justify-around shadow-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-        
-        {/* 1. Home Feed */}
-        <button
-          onClick={() => setLayoutMode('home')}
-          className={`touch-target flex-1 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
-            layoutMode === 'home'
-              ? 'text-[var(--accent-primary)] font-bold'
-              : 'text-[var(--text-secondary)] font-medium hover:text-[var(--text-primary)]'
-          }`}
-          title="Home"
-        >
-          <Home className="w-4 h-4" />
-          <span className="text-[10px] font-medium">{language === 'hi' ? 'होम' : 'Home'}</span>
-          {layoutMode === 'home' && (
-            <motion.div layoutId="activeMobileIndicator" className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]" />
-          )}
-        </button>
-
-        {/* 2. Interactive Map */}
-        <button
-          onClick={() => {
-            setLayoutMode('fullmap');
-            setMobileTab('map');
-          }}
-          className={`touch-target flex-1 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
-            layoutMode === 'fullmap' || (layoutMode === 'split' && mobileTab === 'map')
-              ? 'text-[var(--accent-primary)] font-bold'
-              : 'text-[var(--text-secondary)] font-medium hover:text-[var(--text-primary)]'
-          }`}
-          title="Explore Map"
-        >
-          <MapIcon className="w-4 h-4" />
-          <span className="text-[10px] font-medium">{language === 'hi' ? 'मानचित्र' : 'Explore'}</span>
-          {(layoutMode === 'fullmap' || (layoutMode === 'split' && mobileTab === 'map')) && (
-            <motion.div layoutId="activeMobileIndicator" className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]" />
-          )}
-        </button>
-
-        {/* 3. MP Heritage Sites */}
-        <button
-          onClick={() => {
-            setLayoutMode('mpsites');
-            setMobileTab('news');
-          }}
-          className={`touch-target flex-1 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer relative ${
-            layoutMode === 'mpsites'
-              ? 'text-[var(--accent-primary)] font-bold'
-              : 'text-[var(--text-secondary)] font-medium hover:text-[var(--text-primary)]'
-          }`}
-          title="MP Sites"
-        >
-          <Globe className="w-4 h-4" />
-          <span className="text-[10px] font-medium">{language === 'hi' ? 'धरोहर' : 'MP Sites'}</span>
-          {layoutMode === 'mpsites' && (
-            <motion.div layoutId="activeMobileIndicator" className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]" />
-          )}
-        </button>
-
-        {/* 4. Compare Metasearch */}
-        <button
-          onClick={() => {
-            setLayoutMode('compare');
-          }}
-          className={`touch-target flex-1 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
-            layoutMode === 'compare'
-              ? 'text-orange-600 font-bold'
-              : 'text-[var(--text-secondary)] font-medium hover:text-[var(--text-primary)]'
-          }`}
-          title="Compare Fares"
-        >
-          <Scale className="w-4 h-4 text-orange-500" />
-          <span className="text-[10px] font-medium">{language === 'hi' ? 'किराया' : 'Compare'}</span>
-          {layoutMode === 'compare' && (
-            <motion.div layoutId="activeMobileIndicator" className="w-1.5 h-1.5 rounded-full bg-orange-600" />
-          )}
-        </button>
-
-        {/* 5. Safety 1090 SOS */}
-        <button
-          onClick={() => {
-            setLayoutMode('safety');
-            setMobileTab('safety');
-          }}
-          className={`touch-target flex-1 flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
-            layoutMode === 'safety'
-              ? 'text-red-600 font-bold'
-              : 'text-[var(--text-secondary)] font-medium hover:text-red-500'
-          }`}
-          title="Women Safety 1090"
-        >
-          <div className="relative">
-            <ShieldAlert className="w-4 h-4 text-red-500" />
-            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse absolute -top-0.5 -right-0.5" />
-          </div>
-          <span className="text-[10px] font-medium">{language === 'hi' ? 'सुरक्षा' : 'Safety'}</span>
-          {layoutMode === 'safety' && (
-            <motion.div layoutId="activeMobileIndicator" className="w-1.5 h-1.5 rounded-full bg-red-600" />
-          )}
-        </button>
+      {/* Docked Native-Grade Mobile Bottom Navigation Bar (Flex child — zero content overlap) */}
+      <nav className="lg:hidden flex-shrink-0 z-[90] bg-[var(--card-bg)]/95 backdrop-blur-md border-t border-[var(--glass-border)] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <div className="grid grid-cols-5 items-center max-w-lg mx-auto">
+          {[
+            { id: 'home' as const, icon: Home, en: 'Home', hi: 'होम' },
+            { id: 'fullmap' as const, icon: MapIcon, en: 'Map', hi: 'मानचित्र' },
+            { id: 'upsites' as const, icon: Landmark, en: 'Atlas', hi: 'धरोहर' },
+            { id: 'compare' as const, icon: Scale, en: 'Fares', hi: 'किराया' },
+            { id: 'fullchat' as const, icon: MessageSquare, en: 'Disha AI', hi: 'दिशा AI' },
+          ].map((tab) => {
+            const TabIcon = tab.icon;
+            const isActive =
+              layoutMode === tab.id ||
+              (tab.id === 'fullmap' && layoutMode === 'split' && mobileTab === 'map') ||
+              (tab.id === 'fullchat' && layoutMode === 'split' && mobileTab === 'chat');
+            return (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  setLayoutMode(tab.id);
+                  if (tab.id === 'fullmap') setMobileTab('map');
+                  if (tab.id === 'fullchat') setMobileTab('chat');
+                }}
+                className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors cursor-pointer active:scale-95 ${
+                  isActive
+                    ? 'text-[var(--accent-primary)] font-semibold'
+                    : 'text-[var(--text-secondary)] font-medium hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <div
+                  className={`px-3 py-1 rounded-full transition-colors ${
+                    isActive ? 'bg-[var(--accent-primary)]/12' : 'bg-transparent'
+                  }`}
+                >
+                  <TabIcon className="w-4 h-4" />
+                </div>
+                <span className="text-[10px] leading-none tracking-tight">
+                  {language === 'hi' ? tab.hi : tab.en}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
 
       {/* Firebase Authentication Modal */}

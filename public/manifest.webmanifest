@@ -1,7 +1,7 @@
 {
-  "name": "DARSHAN 360° — Uttar Pradesh Tourism & Pilgrimage Portal",
-  "short_name": "Darshan 360°",
-  "description": "Official AI Heritage & Pilgrimage Concierge with Interactive 3D Maps, Real-Time Crowd Telemetry, and Dynamic Trip Copilot for Uttar Pradesh Tourism.",
+  "name": "DARSHAN 360° — Uttar Pradesh Travel Support System",
+  "short_name": "Darshan 360° UP",
+  "description": "Official Uttar Pradesh Travel & Pilgrimage Support System with Interactive Maps, Live Temple Crowd Telemetry, Multimodal Fare Comparison, Women Safety 1090, and Trip Copilot.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

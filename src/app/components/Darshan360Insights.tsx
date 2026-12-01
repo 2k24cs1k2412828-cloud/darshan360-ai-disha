@@ -41,7 +41,7 @@ const technologyPillars = [
   },
   {
     title: 'Future-ready Scale',
-    description: 'Designed for expansion across Uttar Pradesh, Bundelkhand, Madhya Pradesh and beyond as a pan-India tourism ecosystem.',
+    description: 'Covers all 75 districts of Uttar Pradesh with seamless multi-circuit pilgrim, heritage, expressway, and traveler safety support.',
   },
 ];
 
@@ -161,10 +161,10 @@ export function Darshan360Insights({ isOpen, onClose, theme }: Darshan360Insight
             <div className="mb-5 flex items-start justify-between gap-3">
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent-primary)]">
-                  Darshan 360 Ecosystem
+                  Darshan 360° • Uttar Pradesh
                 </p>
                 <h2 className="text-xl font-semibold text-[var(--text-primary)]">
-                  Beyond the Fort — AI Heritage Discovery
+                  Uttar Pradesh Travel Support Ecosystem
                 </h2>
               </div>
               <button
@@ -178,13 +178,13 @@ export function Darshan360Insights({ isOpen, onClose, theme }: Darshan360Insight
             <div className="space-y-4">
               <section className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-secondary)] p-4">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent-primary)]">
-                  Team Srajan • AI Synergy Hackathon 2026 (Problem 4 - Tourism Track)
+                  Official UP Heritage, Pilgrimage & Mobility Platform
                 </p>
                 <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-                  Darshan 360 — AI-Assisted Discovery of Lesser-Known Heritage Across Madhya Pradesh
+                  Darshan 360 Uttar Pradesh — Smart Discovery & Safe Travel Across All 75 Districts
                 </h3>
                 <p className="mt-2 text-sm text-[var(--text-secondary)]">
-                  Darshan 360 bridges the discovery, reliability, and travel feasibility gaps for overlooked heritage clusters (Bateshwar 200 Temples, Mitawali Chausath Yogini, Garhi Padhavali, Kakanmath) through source-grounded AI intelligence and smart time-aware trip planning.
+                  Darshan 360 bridges discovery, crowd reliability, multimodal fare comparison, and Mission Shakti 1090 traveler safety across Uttar Pradesh — uniting flagship circuits (Ayodhya, Kashi, Mathura, Agra, Lucknow, Prayagraj) with hidden treasures like Kalinjar, Deogarh, Naimisharanya, and Bateshwar (Agra).
                 </p>
               </section>
 

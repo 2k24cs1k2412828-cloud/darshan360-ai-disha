@@ -144,20 +144,20 @@ export function ChatPanel({
       messageIdCounter.current = maxId + 1;
     } else {
       const greeting = language === 'hi'
-        ? `🙏 **नमस्ते! दर्शन 360 (Darshan 360) में आपका स्वागत है!**
+        ? `🙏 **नमस्ते! दर्शन 360 उत्तर प्रदेश (Darshan 360 Uttar Pradesh) में आपका स्वागत है!**
 
-मैं **दिशा AI (Disha AI)** हूँ, आपकी बुद्धिमान यात्रा और धरोहर साथी — **टीम सृजन (Team Srajan)** द्वारा **AI Synergy Hackathon Problem 4 (Tourism Track)** के लिए विकसित।
+मैं **दिशा AI (Disha AI)** हूँ — **उत्तर प्रदेश यात्रा एवं तीर्थाटन सहायता प्रणाली (UP Travel Support System)** की आपकी डिजिटल मार्गदर्शक।
 
-मैं आपको मध्य प्रदेश के अनदेखे पुरातात्विक चमत्कारों (बटेश्वर 200 मंदिर, मितावली चौसठ योगिनी, गढ़ी पढ़ावली, ककनमठ सुहानिया), ऐतिहासिक किलों (ग्वालियर किला, ओरछा पैलेस) एवं देश के प्रमुख तीर्थों व धरोहरों के प्रमाणित स्रोत, समयबद्ध यात्रा योजना, फोटोग्राफी और सड़क मार्ग की पूरी जानकारी प्रदान करती हूँ।
+मैं आपको **अयोध्या धाम, काशी (वाराणसी), मथुरा-वृंदावन-बरसाना, आगरा (ताज महल, फतेहपुर सीकरी, बटेश्वर 101 मंदिर), लखनऊ, प्रयागराज संगम, झांसी-कालिंजर-देवगढ़, चित्रकूट, सारनाथ-कुशीनगर-श्रावस्ती व विंध्याचल** सहित उत्तर प्रदेश के सभी 75 जिलों की प्रामाणिक जानकारी, समयबद्ध ट्रिप प्लान, एक्सप्रेसवे रूट, लाइव भीड़ स्थिति, किराया तुलना व सुरक्षा सहायता प्रदान करती हूँ।
 
-_आप मुझसे किसी भी धरोहर का इतिहास, रूट मैप, टाइमलाइन अथवा यात्रा सलाह पूछ सकते हैं या बोलकर संवाद कर सकते हैं!_`
-        : `🙏 **Namaste & Welcome to Darshan 360!**
+_आप हिन्दी या अंग्रेज़ी में लिखकर या माइक बटन से बोलकर कोई भी प्रश्न पूछ सकते हैं!_`
+        : `🙏 **Namaste & Welcome to Darshan 360 — Uttar Pradesh!**
 
-I am **Disha AI**, your intelligent travel & heritage companion built by **Team Srajan** for **AI Synergy Hackathon Problem 4 Track Tourism (Beyond the Fort)**.
+I am **Disha AI**, your official **Uttar Pradesh Travel & Pilgrimage Support Concierge**.
 
-I guide you through Madhya Pradesh's hidden archaeological wonders (Bateshwar 200 Temples, Mitawali Chausath Yogini, Garhi Padhavali, Kakanmath), royal corridors (Gwalior Fort, Orchha, Chanderi), and India's heritage circuits with grounded sources, time-aware itineraries, and verified travel feasibility.
+I guide you across all **75 districts of Uttar Pradesh** — spanning **Ayodhya Dham**, **Kashi (Varanasi)**, **Mathura-Vrindavan-Barsana**, **Agra-Fatehpur Sikri-Bateshwar (101 Temples)**, **Lucknow**, **Prayagraj Sangam**, **Jhansi-Kalinjar-Deogarh**, **Chitrakoot**, **Sarnath-Kushinagar-Shravasti**, and **Vindhyachal-Dudhwa** — with time-aware itineraries, live crowd telemetry, expressway routes, fare comparisons, and 24x7 traveler safety support.
 
-_Ask me anything in English or Hindi, request routes & heritage photos, or use the microphone to speak!_`;
+_Ask me anything in English or Hindi, request routes & photos, or tap the microphone to speak!_`;
 
       const initialMsg: Message = {
         id: 1,
@@ -179,20 +179,20 @@ _Ask me anything in English or Hindi, request routes & heritage photos, or use t
   useEffect(() => {
     if (messages.length === 1 && messages[0].type === 'ai') {
       const greeting = language === 'hi'
-        ? `🙏 **नमस्ते! दर्शन 360 (Darshan 360) में आपका स्वागत है!**
+        ? `🙏 **नमस्ते! दर्शन 360 उत्तर प्रदेश (Darshan 360 Uttar Pradesh) में आपका स्वागत है!**
 
-मैं **दिशा AI (Disha AI)** हूँ, आपकी बुद्धिमान यात्रा और धरोहर साथी — **टीम सृजन (Team Srajan)** द्वारा **AI Synergy Hackathon Problem 4 (Tourism Track)** के लिए विकसित।
+मैं **दिशा AI (Disha AI)** हूँ — **उत्तर प्रदेश यात्रा एवं तीर्थाटन सहायता प्रणाली (UP Travel Support System)** की आपकी डिजिटल मार्गदर्शक।
 
-मैं आपको मध्य प्रदेश के अनदेखे पुरातात्विक चमत्कारों (बटेश्वर 200 मंदिर, मितावली चौसठ योगिनी, गढ़ी पढ़ावली, ककनमठ सुहानिया), ऐतिहासिक किलों (ग्वालियर किला, ओरछा पैलेस) एवं देश के प्रमुख तीर्थों व धरोहरों के प्रमाणित स्रोत, समयबद्ध यात्रा योजना, फोटोग्राफी और सड़क मार्ग की पूरी जानकारी प्रदान करती हूँ।
+मैं आपको **अयोध्या धाम, काशी (वाराणसी), मथुरा-वृंदावन-बरसाना, आगरा (ताज महल, फतेहपुर सीकरी, बटेश्वर 101 मंदिर), लखनऊ, प्रयागराज संगम, झांसी-कालिंजर-देवगढ़, चित्रकूट, सारनाथ-कुशीनगर-श्रावस्ती व विंध्याचल** सहित उत्तर प्रदेश के सभी 75 जिलों की प्रामाणिक जानकारी, समयबद्ध ट्रिप प्लान, एक्सप्रेसवे रूट, लाइव भीड़ स्थिति, किराया तुलना व सुरक्षा सहायता प्रदान करती हूँ।
 
-_आप मुझसे किसी भी धरोहर का इतिहास, रूट मैप, टाइमलाइन अथवा यात्रा सलाह पूछ सकते हैं या बोलकर संवाद कर सकते हैं!_`
-        : `🙏 **Namaste & Welcome to Darshan 360!**
+_आप हिन्दी या अंग्रेज़ी में लिखकर या माइक बटन से बोलकर कोई भी प्रश्न पूछ सकते हैं!_`
+        : `🙏 **Namaste & Welcome to Darshan 360 — Uttar Pradesh!**
 
-I am **Disha AI**, your intelligent travel & heritage companion built by **Team Srajan** for **AI Synergy Hackathon Problem 4 Track Tourism (Beyond the Fort)**.
+I am **Disha AI**, your official **Uttar Pradesh Travel & Pilgrimage Support Concierge**.
 
-I guide you through Madhya Pradesh's hidden archaeological wonders (Bateshwar 200 Temples, Mitawali Chausath Yogini, Garhi Padhavali, Kakanmath), royal corridors (Gwalior Fort, Orchha, Chanderi), and India's heritage circuits with grounded sources, time-aware itineraries, and verified travel feasibility.
+I guide you across all **75 districts of Uttar Pradesh** — spanning **Ayodhya Dham**, **Kashi (Varanasi)**, **Mathura-Vrindavan-Barsana**, **Agra-Fatehpur Sikri-Bateshwar (101 Temples)**, **Lucknow**, **Prayagraj Sangam**, **Jhansi-Kalinjar-Deogarh**, **Chitrakoot**, **Sarnath-Kushinagar-Shravasti**, and **Vindhyachal-Dudhwa** — with time-aware itineraries, live crowd telemetry, expressway routes, fare comparisons, and 24x7 traveler safety support.
 
-_Ask me anything in English or Hindi, request routes & heritage photos, or use the microphone to speak!_`;
+_Ask me anything in English or Hindi, request routes & photos, or tap the microphone to speak!_`;
 
       const initialMsg: Message = {
         id: 1,
@@ -225,19 +225,19 @@ _Ask me anything in English or Hindi, request routes & heritage photos, or use t
 
   // Quick Action Chips in active language
   const quickActions = language === 'hi' ? [
-    { id: 1, label: '⚡ काशी 3 घंटे क्विक दर्शन (स्टेशन वापसी)', query: 'मेरे पास 3 घंटे का समय है, कैंट रेलवे स्टेशन के पास हूँ और 3 घंटे में वापस पहुँचना है। काशी विश्वनाथ, घाट और स्ट्रीट फूड का स्मार्ट रूट प्लान बनाओ।' },
-    { id: 2, label: '⏱️ 20 मिनट लेट हूँ, रीप्लान करें', query: 'मैं 20 मिनट लेट चल रहा हूँ, कृपया मेरी यात्रा का समय रीशेड्यूल करें और वापसी का ध्यान रखें।' },
-    { id: 3, label: '🍲 लखनऊ 4 घंटे फूड व हेरिटेज वॉक', query: 'लखनऊ चारबाग स्टेशन से 4 घंटे की हेरिटेज और टुंडे कबाबी फूड ट्रिप का समयबद्ध रूट प्लान बनाएं।' },
-    { id: 4, label: '🛕 अयोध्या 4 घंटे राम मंदिर सर्किट', query: 'अयोध्या में 4 घंटे का समय है, राम मंदिर, हनुमान गढ़ी और सरयू आरती का टाइमलाइन रूट बनाएं।' },
-    { id: 5, label: '📊 मथुरा-वृंदावन: कितनी भीड़ है? जाने लायक है?', query: 'मथुरा और वृंदावन में अभी कितनी भीड़ है? क्या अभी जाने लायक है या नहीं और कैसे जाएं?' },
-    { id: 6, label: '🌊 उत्तर प्रदेश के सभी प्रमुख पावन घाट', query: 'उत्तर प्रदेश के सभी प्रमुख पावन घाट दिखाएं और उनकी सूची मैप सहित दें।' }
+    { id: 1, label: 'काशी 3 घंटे क्विक दर्शन (स्टेशन वापसी)', query: 'मेरे पास 3 घंटे का समय है, कैंट रेलवे स्टेशन के पास हूँ और 3 घंटे में वापस पहुँचना है। काशी विश्वनाथ, घाट और स्ट्रीट फूड का स्मार्ट रूट प्लान बनाओ।' },
+    { id: 2, label: '20 मिनट लेट हूँ — रीप्लान करें', query: 'मैं 20 मिनट लेट चल रहा हूँ, कृपया मेरी यात्रा का समय रीशेड्यूल करें और वापसी का ध्यान रखें।' },
+    { id: 3, label: 'लखनऊ 4 घंटे फूड व हेरिटेज वॉक', query: 'लखनऊ चारबाग स्टेशन से 4 घंटे की हेरिटेज और टुंडे कबाबी फूड ट्रिप का समयबद्ध रूट प्लान बनाएं।' },
+    { id: 4, label: 'अयोध्या 4 घंटे राम मंदिर सर्किट', query: 'अयोध्या में 4 घंटे का समय है, राम मंदिर, हनुमान गढ़ी और सरयू आरती का टाइमलाइन रूट बनाएं।' },
+    { id: 5, label: 'मथुरा-वृंदावन लाइव भीड़ व स्थिति', query: 'मथुरा और वृंदावन में अभी कितनी भीड़ है? क्या अभी जाने लायक है या नहीं और कैसे जाएं?' },
+    { id: 6, label: 'उत्तर प्रदेश के प्रमुख पावन घाट', query: 'उत्तर प्रदेश के सभी प्रमुख पावन घाट दिखाएं और उनकी सूची मैप सहित दें।' }
   ] : [
-    { id: 1, label: '⚡ 3-Hour Kashi Express (Station Return)', query: 'I have 3 hours in Varanasi near Cantt railway station and need to return in 3 hours. Plan an itinerary covering Kashi Vishwanath, ghats, and street food.' },
-    { id: 2, label: '⏱️ Running 20m Late, Replan', query: 'I am running 20 minutes late, please replan my itinerary to protect my return deadline.' },
-    { id: 3, label: '🍲 4h Lucknow Food & Heritage Walk', query: 'Create a 4-hour Lucknow heritage and food trail from Charbagh station covering Imambara and Tunday Kababi.' },
-    { id: 4, label: '🛕 4h Ayodhya Temple Circuit', query: 'I have 4 hours in Ayodhya. Plan a time-based route for Ram Mandir, Hanumangarhi, and Saryu Aarti.' },
-    { id: 5, label: '📊 Mathura-Vrindavan Crowd & Feasibility', query: 'How is the crowd in Mathura & Vrindavan right now? Is it recommended to visit now and how to reach?' },
-    { id: 6, label: '🌊 All Sacred Ghats of Uttar Pradesh', query: 'Show me all prominent sacred river ghats in Uttar Pradesh with map markers and photos.' }
+    { id: 1, label: '3-Hour Kashi Express (Station Return)', query: 'I have 3 hours in Varanasi near Cantt railway station and need to return in 3 hours. Plan an itinerary covering Kashi Vishwanath, ghats, and street food.' },
+    { id: 2, label: 'Running 20m Late, Replan', query: 'I am running 20 minutes late, please replan my itinerary to protect my return deadline.' },
+    { id: 3, label: '4h Lucknow Food & Heritage Walk', query: 'Create a 4-hour Lucknow heritage and food trail from Charbagh station covering Imambara and Tunday Kababi.' },
+    { id: 4, label: '4h Ayodhya Temple Circuit', query: 'I have 4 hours in Ayodhya. Plan a time-based route for Ram Mandir, Hanumangarhi, and Saryu Aarti.' },
+    { id: 5, label: 'Mathura-Vrindavan Crowd Status', query: 'How is the crowd in Mathura & Vrindavan right now? Is it recommended to visit now and how to reach?' },
+    { id: 6, label: 'All Sacred Ghats of Uttar Pradesh', query: 'Show me all prominent sacred river ghats in Uttar Pradesh with map markers and photos.' }
   ];
 
   const getNextId = () => {
@@ -872,8 +872,8 @@ _Ask me anything in English or Hindi, request routes & heritage photos, or use t
                   <div className="mt-3 pt-3 border-t border-[var(--glass-border)]">
                     <div className="glass rounded-xl p-3 border border-orange-500/40 bg-orange-500/10 shadow-sm">
                       <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-1.5 text-xs font-black text-[var(--accent-primary)]">
-                          <span className="w-2 h-2 rounded-full bg-red-500 animate-ping flex-shrink-0" />
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent-primary)]">
+                          <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)] flex-shrink-0" />
                           <span>
                             {language === 'hi'
                               ? `लाइव भीड़ टेलीमेट्री: ${msg.districtCrowdStatus.hindiDistrict}`
@@ -990,14 +990,14 @@ _Ask me anything in English or Hindi, request routes & heritage photos, or use t
       )}
 
       {/* Bottom Message Input Bar */}
-      <div className="w-full glass border-t border-[var(--glass-border)] backdrop-blur-xl flex-shrink-0 py-3 pb-20 lg:pb-3">
-        <div className={`w-full ${layoutMode === 'fullchat' ? 'max-w-4xl xl:max-w-5xl mx-auto px-4 sm:px-6 md:px-8' : 'px-3'}`}>
+      <div className="w-full bg-[var(--card-bg)]/95 border-t border-[var(--glass-border)] backdrop-blur-md flex-shrink-0 py-2.5 lg:py-3">
+        <div className={`w-full ${layoutMode === 'fullchat' ? 'max-w-4xl xl:max-w-5xl mx-auto px-3 sm:px-6 md:px-8' : 'px-3'}`}>
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleUserSendMessage();
             }}
-            className="flex items-center gap-2 p-1.5 rounded-full glass border border-[var(--glass-border)] shadow-xl focus-within:border-[var(--accent-primary)] focus-within:ring-2 focus-within:ring-orange-500/25 transition-all bg-white/75 dark:bg-stone-900/75"
+            className="flex items-center gap-2 p-1.5 rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-primary)] shadow-sm focus-within:border-[var(--accent-primary)] transition-all"
           >
             {/* Voice Input Microphone Button */}
             {isSpeechRecognitionSupported() && (
@@ -1044,10 +1044,10 @@ _Ask me anything in English or Hindi, request routes & heritage photos, or use t
             <button
               type="submit"
               disabled={!inputValue.trim() || isTyping}
-              className={`p-2.5 rounded-full transition-all flex items-center justify-center cursor-pointer ${
+              className={`p-2.5 rounded-xl transition-all flex items-center justify-center cursor-pointer ${
                 inputValue.trim() && !isTyping
-                  ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white hover:opacity-95 shadow-md shadow-orange-500/20'
-                  : 'opacity-40 cursor-not-allowed text-[var(--text-secondary)] bg-black/5 dark:bg-white/5'
+                  ? 'bg-[var(--accent-primary)] text-white hover:opacity-95 shadow-xs'
+                  : 'opacity-40 cursor-not-allowed text-[var(--text-secondary)] bg-[var(--bg-secondary)]'
               }`}
             >
               <Send className="w-4 h-4" />
@@ -1059,10 +1059,10 @@ _Ask me anything in English or Hindi, request routes & heritage photos, or use t
             <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)] mt-2 px-3">
               <span className="flex items-center gap-1.5 font-medium">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                {language === 'hi' ? 'दर्शन 360 • टीम सृजन (प्रॉब्लम 4 - पर्यटन)' : 'Darshan 360 • Team Srajan (Problem 4 - Tourism Track)'}
+                {language === 'hi' ? 'दर्शन 360 • उत्तर प्रदेश यात्रा सहायता प्रणाली' : 'Darshan 360° • Uttar Pradesh Travel Support System'}
               </span>
               <span className="hidden sm:inline opacity-80">
-                {language === 'hi' ? 'बियॉन्ड द फोर्ट • मध्य प्रदेश अनदेखी धरोहर एवं पर्यटन पोर्टल' : 'Beyond The Fort • MP Lesser-Known Heritage Discovery'}
+                {language === 'hi' ? 'यूपी पर्यटन सहायता: 1800-180-5145 • मिशन शक्ति 1090' : 'UP Tourism Helpline: 1800-180-5145 • Mission Shakti 1090'}
               </span>
             </div>
           )}
